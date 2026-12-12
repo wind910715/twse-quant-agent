@@ -529,6 +529,8 @@ def emit_r_family_picks(signals, signal_date, confirm_date=None,
     2026-12-12 V5b 修復 §2.1：進場閘門改 RS 掛載表 A（rs_mount_pass，
     S1 不掛、S0/S2/S3/S4 複合 RS>=80，S3 重新可進場）；classify_tier
     不改、只做金選 G／銀選 S 顯示徽章，tier 為 None 者照樣進場。
+    2026-12-12 乾跑修復：S2 另須 s2_vol_pass is True（pool 量能旗標），
+    缺失/None/False fail-closed 跳過，對齊回測 S2 量能濾網。
     排序金選→銀選→無徽章取前 5 筆；原值照抄，不得改寫進場價／停損價／RS。
     positions_ma：{stock_id: {"ma5": .., "ma20": .., "asof": "YYYY-MM-DD"}}
       供監控端刷新已開部位的 MA（weak_3d 用 MA5、C2 legacy 用 MA20），
@@ -541,6 +543,13 @@ def emit_r_family_picks(signals, signal_date, confirm_date=None,
                                      s.get("rs_quarter"))
         if not rs_mount_pass(s.get("strategy"), s.get("rs_year"),
                              s.get("rs_quarter")):
+            continue
+        # 2026-12-12 乾跑修復：S2 量能濾網在 emit 層加擋（防呆）。
+        # s2_vol_pass 由 pool 產出（bool，非 S2 恆 True）；缺失/None/False
+        # 一律 fail-closed 跳過，與回測 apply_s2_vol_filter「量能須滿足
+        # 才保留」一致——舊 pool 檔無此旗標的 S2 不得放行。
+        if str(s.get("strategy") or "").startswith("S2") \
+                and s.get("s2_vol_pass") is not True:
             continue
         classified.append({
             "stock_id": str(s["stock_id"]),
@@ -578,6 +587,7 @@ def emit_r_family_picks(signals, signal_date, confirm_date=None,
         "method_notes": [
             "Signals are strategy_core.evaluate_candidate S0-S4 (SSOT); this module adds only tier/entry/exit layers.",
             "Entry gate (2026-12-12 V5b fix): RS mount table A — S1 exempt, S0/S2/S3/S4 need composite RS (year+quarter)/2 >= 80; S3 can enter again. Tier badge only: 銀選 S = non-S3 with both RS>=80; 金選 G = both RS>=90; tier null signals still enter.",
+            "S2 volume gate (2026-12-12 dry-run fix): S2 signals need s2_vol_pass=True from the pool (signal-day volume > 2.5x 5-day mean incl. T); missing/None/False is fail-closed at emit, matching backtest apply_s2_vol_filter.",
             "Weak-close filter (close>=open*0.998) is a slight lookahead, same as the original backtest; live: intraday touch counts as filled, a failed close means exit at next open.",
             "Combined live portfolio (銀選 S pool, 金選 G priority for slots) was NOT backtested as a single portfolio; A3 and B3 were validated as separate replays. Forward logging is the validation.",
             "No 0050 leg. Legacy C2 positions (3147/6112, entered 2026-11-11) are monitored by the daemon, not by this module.",
