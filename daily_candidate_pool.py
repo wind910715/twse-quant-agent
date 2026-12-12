@@ -248,6 +248,31 @@ def fnum(x):
     return None if x is None or (isinstance(x, float) and pd.isna(x)) else round(float(x), 4)
 
 
+def select_primary_signal(sigs, rs_year, rs_quarter, sl):
+    """依優先序（sigs 已排序 S0>S1>S2>S3>S4）挑第一個同時通過
+    RS 掛載＋S2 量能濾網的訊號（2026-12-12 乾跑修復）。
+
+    與回測口徑等價：apply_rs_mount(全部) → apply_s2_vol_filter(保留者)
+    → 取第一。primary 被濾掉時遞補下一個策略（舊版先取 sigs[0] 再套
+    閘門、無遞補，乾跑實測漏掉 28.6% 回測保留訊號）。
+    sl 為截至訊號日的 OHLCV（訊號日為最後一根）。
+    回傳 (sig, rs_pass, s2_vol_pass)；無一全過時回傳 primary 及其
+    實際旗標，讓 five_signals 紀錄與 emit 閘門照常擋下。
+    s2_vol_pass 定義為 apply_s2_vol_filter skipped == 0（非 S2 恆 True）。
+    """
+    idx = len(sl) - 1
+    primary_flags = None
+    for pos, sig in enumerate(sigs):
+        rs_pass = rs_mount_pass(sig["strategy"], rs_year, rs_quarter)
+        _, skipped = apply_s2_vol_filter([sig], sl, idx)
+        s2_vol_pass = skipped == 0
+        if pos == 0:
+            primary_flags = (rs_pass, s2_vol_pass)
+        if rs_pass and s2_vol_pass:
+            return sig, rs_pass, s2_vol_pass
+    return sigs[0], primary_flags[0], primary_flags[1]
+
+
 def main():
     print("=== 1. load local data ===", flush=True)
     rev_m, close_m, amt_m, vol_m, bench, trust_m = load_data(DATA_DIR)
@@ -442,14 +467,16 @@ def main():
         if not sigs:
             continue
         all_strats = [s["strategy"] for s in sigs]
-        sig = sigs[0]  # system priority: first = highest (S0>S1>S2>S3>S4)
-        strat = sig["strategy"]
         rs_y = entry["rs_year"]
         rs_q = entry["rs_quarter"]
         # 2026-12-12 V5b 修復 §2.1：RS 閘門對齊凍結表 A（複合 (年+季)/2>=80，
         # S1 不掛）；舊規則「年或季任一>=80」與 V5b 不同，已退場。
+        # 2026-12-12 乾跑修復：全部訊號先套 RS 掛載＋S2 量能濾網再依
+        # 優先序取第一（同回測），primary 被濾掉時遞補下一個策略。
+        sig, rs_pass, s2_vol_pass = select_primary_signal(
+            sigs, rs_y, rs_q, sl)
+        strat = sig["strategy"]
         rs_comp = rs_composite_values(rs_y, rs_q)
-        rs_pass = rs_mount_pass(strat, rs_y, rs_q)
         if strat.startswith("S1"):
             rs_reason = "S1_exempt_no_filter"
         elif rs_pass:
@@ -458,9 +485,6 @@ def main():
             rs_reason = "rs_missing"
         else:
             rs_reason = "rs_below_80"
-        # §2.2 S2 量能濾網（共用 strategy_core 實作；訊號日為 sl 最後一根）
-        _, s2_vol_skipped = apply_s2_vol_filter([sig], sl, len(sl) - 1)
-        s2_vol_pass = s2_vol_skipped == 0
         rec = {
             "stock_id": sid, "strategy": strat,
             "all_matched_strategies": all_strats,
@@ -475,6 +499,8 @@ def main():
             "rs_filter_pass": rs_pass, "rs_filter_reason": rs_reason,
             "rs_composite": round(rs_comp, 4),
             "s2_vol_pass": s2_vol_pass,
+            "primary_strategy": all_strats[0],
+            "fallback_applied": strat != all_strats[0],
         }
         five_signals.append(rec)
         if not rs_pass or not s2_vol_pass:

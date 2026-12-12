@@ -139,7 +139,8 @@ def test_emit_gate_s3_and_s1_enter_tier_null():
         {"stock_id": "3333", "strategy": "S2_量增突破", "entry_price": 70.0,
          "hard_stop": 68.0, "sources": [], "rs_year": 95.0, "rs_quarter": 60.0},
         {"stock_id": "4444", "strategy": "S2_量增突破", "entry_price": 80.0,
-         "hard_stop": 78.0, "sources": [], "rs_year": 96.0, "rs_quarter": 96.0},
+         "hard_stop": 78.0, "sources": [], "rs_year": 96.0, "rs_quarter": 96.0,
+         "s2_vol_pass": True},
     ]
     out = emit_r_family_picks(sigs, "2026-11-13", confirm_date="2026-11-16")
     ids = [s["stock_id"] for s in out["signals"]]
@@ -271,3 +272,67 @@ def test_daemon_dividend_integration(tmp_path, monkeypatch):
     assert pos["entry"] == 1275.0
     assert events2 == []
     assert cfg3["picks_signals"][0]["signal"] == 1275.0
+
+
+# ---------- 2026-12-12 乾跑修復：emit S2 量能閘門 + pool 遞補 ----------
+
+def test_emit_s2_vol_gate_fail_closed():
+    base = {"strategy": "S2_量增突破", "entry_price": 80.0,
+            "hard_stop": 78.0, "sources": [], "rs_year": 96.0,
+            "rs_quarter": 96.0}
+    sigs = [
+        {**base, "stock_id": "1001", "s2_vol_pass": True},
+        {**base, "stock_id": "1002", "s2_vol_pass": False},
+        {**base, "stock_id": "1003", "s2_vol_pass": None},
+        {**base, "stock_id": "1004"},  # 缺失（舊 pool 檔）fail-closed
+        {"stock_id": "1005", "strategy": "S4_強於大盤", "entry_price": 50.0,
+         "hard_stop": 48.0, "sources": [], "rs_year": 90.0,
+         "rs_quarter": 90.0},  # 非 S2 無旗標不受影響
+    ]
+    out = emit_r_family_picks(sigs, "2026-11-13", confirm_date="2026-11-16")
+    ids = [x["stock_id"] for x in out["signals"]]
+    assert ids == ["1001", "1005"], ids
+
+
+def test_pool_select_primary_signal_fallback():
+    pytest = __import__("pytest")
+    # pool 依賴 ~/workspace/tsm-srf-sim/labs 的 revenue_backtest；
+    # 先補路徑再檢查，CI 無此環境則跳過（不假裝通過）。
+    sys.path.insert(0, os.path.expanduser("~/workspace/tsm-srf-sim/labs"))
+    pytest.importorskip("revenue_backtest")
+    # labs 目錄也有同名舊檔，須以 repo 副本路徑明確載入，避免吃到舊版
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location(
+        "daily_candidate_pool_repo",
+        os.path.join(os.path.dirname(__file__), "..",
+                     "daily_candidate_pool.py"))
+    pool = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(pool)
+
+    def _sl(vols):
+        return pd.DataFrame({"Open": [10.0] * len(vols),
+                             "High": [10.0] * len(vols),
+                             "Low": [10.0] * len(vols),
+                             "Close": [10.0] * len(vols), "Volume": vols})
+
+    def _s(strat):
+        return {"strategy": strat, "entry_price": 10.0, "hard_stop": 9.0}
+
+    low = _sl([100, 100, 100, 100, 100])       # S2 量能不足
+    high = _sl([100, 100, 100, 100, 1000])     # S2 量能足
+    # S2 量能不足 -> S4 遞補
+    sig, rp, vp = pool.select_primary_signal(
+        [_s("S2_量增突破"), _s("S4_強於大盤")], 90.0, 90.0, low)
+    assert sig["strategy"].startswith("S4") and rp and vp
+    # S0 RS 不過 -> S1（不掛 RS）遞補
+    sig, rp, vp = pool.select_primary_signal(
+        [_s("S0_VCP收斂"), _s("S1_破底翻")], 50.0, 50.0, low)
+    assert sig["strategy"].startswith("S1") and rp and vp
+    # S2 量能足 -> 維持 primary
+    sig, rp, vp = pool.select_primary_signal(
+        [_s("S2_量增突破"), _s("S4_強於大盤")], 90.0, 90.0, high)
+    assert sig["strategy"].startswith("S2") and rp and vp
+    # 無一全過 -> primary + 實際旗標（下游閘門擋下）
+    sig, rp, vp = pool.select_primary_signal(
+        [_s("S2_量增突破"), _s("S4_強於大盤")], 50.0, 50.0, low)
+    assert sig["strategy"].startswith("S2") and not rp and not vp
