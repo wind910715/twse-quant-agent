@@ -109,9 +109,26 @@ def build_dynamic_index_universe() -> dict:
 # (calc_* / evaluate_candidate 已移至 strategy_core.py, 此處不再重複實作)
 
 def fetch_twse_institutional() -> tuple[str, dict]:
+    """
+    三大法人買賣超（上市 T86），單位：張（股 // 1000，與舊版一致）。
+    2026-12-12 換入 DSA TwInstitutionalFetcher 寫法：按欄位名稱讀取，
+    證交所改欄位順序/名稱時 fail-open（回空表，下游 has_data=False 不給訊號），
+    不會再用舊 index 悄悄讀錯欄。新增 dealer_net（自營商，張），下游暫未使用。
+    上櫃 TPEx 法人資料未併入：上櫃股目前 has_data=False 被法人濾網擋下，
+    併入會改變訊號宇宙，須另行回測與拍板後再加。
+    經 2026-11-25 至 12-03 共 7 個交易日新舊逐檔對照，差異皆 0。
+    """
     chip_map = {}
     trade_date_str = datetime.date.today().strftime("%Y-%m-%d")
     headers = {"User-Agent": "Mozilla/5.0"}
+    core_fields = {
+        "code": "證券代號",
+        "name": "證券名稱",
+        "foreign_net": "外陸資買賣超股數(不含外資自營商)",
+        "it_net": "投信買賣超股數",
+        "dealer_net": "自營商買賣超股數",
+        "total_inst": "三大法人買賣超股數",
+    }
     for offset in range(0, 7):
         dt = datetime.date.today() - datetime.timedelta(days=offset)
         if dt.weekday() >= 5:
@@ -120,16 +137,33 @@ def fetch_twse_institutional() -> tuple[str, dict]:
         try:
             url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={d_str}&selectType=ALLBUT0999&response=json"
             r = requests.get(url, headers=headers, timeout=8).json()
-            if r.get("stat") == "OK" and r.get("data"):
-                trade_date_str = dt.strftime("%Y-%m-%d")
-                for row in r["data"]:
-                    sid = str(row[0]).strip()
-                    name = str(row[1]).strip()
-                    if len(sid) == 4 and sid.isdigit():
-                        foreign_net = int(str(row[4]).replace(",", "")) // 1000
-                        it_net = int(str(row[10]).replace(",", "")) // 1000
-                        total_inst = int(str(row[-1]).replace(",", "")) // 1000
-                        chip_map[sid] = {"name": name, "foreign_net": foreign_net, "it_net": it_net, "total_inst": total_inst, "has_data": True}
+            if r.get("stat") != "OK" or not r.get("data"):
+                continue
+            fields = r.get("fields") or []
+            try:
+                idx = {key: fields.index(col) for key, col in core_fields.items()}
+            except ValueError:
+                # 欄位改名/消失：fail-open，不用舊 index 硬讀
+                continue
+            trade_date_str = dt.strftime("%Y-%m-%d")
+            for row in r["data"]:
+                if any(i >= len(row) for i in idx.values()):
+                    continue
+                sid = str(row[idx["code"]]).strip()
+                name = str(row[idx["name"]]).strip()
+                if len(sid) == 4 and sid.isdigit():
+                    try:
+                        chip_map[sid] = {
+                            "name": name,
+                            "foreign_net": int(str(row[idx["foreign_net"]]).replace(",", "")) // 1000,
+                            "it_net": int(str(row[idx["it_net"]]).replace(",", "")) // 1000,
+                            "dealer_net": int(str(row[idx["dealer_net"]]).replace(",", "")) // 1000,
+                            "total_inst": int(str(row[idx["total_inst"]]).replace(",", "")) // 1000,
+                            "has_data": True,
+                        }
+                    except (TypeError, ValueError):
+                        continue
+            if chip_map:
                 break
         except Exception:
             continue
@@ -287,7 +321,7 @@ def main():
             if t_sym not in data.columns.get_level_values(0):
                 continue
             # v2: 無法人資料 (如上櫃 T86 查不到) 明確標記 has_data=False, 不再自動通過濾網
-            c_info = chip_map.get(sid, {"name": sname, "foreign_net": 0, "it_net": 0, "total_inst": 0, "has_data": False})
+            c_info = chip_map.get(sid, {"name": sname, "foreign_net": 0, "it_net": 0, "dealer_net": 0, "total_inst": 0, "has_data": False})
             # v2: 大盤濾網進實盤, 與 backtest 共用 market_regime_ok()
             m_ok = True
             s_df = data[t_sym].dropna(subset=["Close"])
