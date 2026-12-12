@@ -18,6 +18,14 @@ on:
         description: '手動測試模式 (screener / monitor / backtest / morning_brief / close_summary)'
         required: false
         default: 'backtest'
+      v5b_filters:
+        description: 'V5b 濾網 (1=開, 重現 V5b Base 用; 預設 0 維持原行為)'
+        required: false
+        default: '0'
+      backtest_start:
+        description: '回測起算日 (重現 V5b Base 用 2016-01-01; 預設 2020-01-01)'
+        required: false
+        default: '2020-01-01'
 
 permissions:
   contents: write
@@ -46,6 +54,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PYTHONPATH: .
+          # 排程觸發時 inputs 為空，|| 後的預設值確保行為與原本完全相同
+          V5B_FILTERS: ${{ inputs.v5b_filters || '0' }}
+          BACKTEST_START: ${{ inputs.backtest_start || '2020-01-01' }}
         run: |
           DOW=$(date -u +%u)
           HOUR_UTC=$(date -u +%H)
