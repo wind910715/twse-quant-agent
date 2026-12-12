@@ -1,0 +1,75 @@
+{
+  "_comment": "V5b 往前記帳一筆紀錄模板（規格 V5B_LIVE_FIX_SPEC §3）。每月一檔 forward_YYYY-MM.jsonl，每列一筆 JSON；移植上線後第一批新訊號開始記，修復期間不記。紙上軌成交價＝trigger（推定），券商軌為實際成交；紙上/券商勝率 RR 差 >5pp 以券商軌為準。手續費與槽位僅記錄、不列判讀（2026-11-16 使用者定）。",
+  "signal": {
+    "signal_date": null,
+    "confirm_date": null,
+    "stock_id": null,
+    "strategy": null,
+    "_comment_strategy": "S0_VCP收斂/S1_破底翻/S2_量增突破/S3_起漲股/S4_強於大盤",
+    "tier": null,
+    "_comment_tier": "G 金選 / S 銀選 / null 無徽章（S1 低 RS、S3）",
+    "signal_price": null,
+    "hard_stop": null,
+    "rs_year": null,
+    "rs_quarter": null,
+    "rs_composite": null,
+    "v5b_filters": {
+      "s2_vol_ratio": null,
+      "_comment_s2_vol_ratio": "S2 訊號日量 / 含 T 日 5 日均量（須 >2.5）；非 S2 為 null",
+      "gap_pct": null,
+      "_comment_gap_pct": "確認日開盤/訊號價-1（%）；S2 須在 [-1, +5]"
+    },
+    "trigger": null,
+    "confirm_day_ohlc": {"open": null, "high": null, "low": null, "close": null}
+  },
+  "entry": {
+    "paper_fill_price": null,
+    "_comment_paper_fill_price": "紙上成交價＝trigger（推定）",
+    "broker_fill_price": null,
+    "slippage_pct": null,
+    "_comment_slippage_pct": "(broker_fill - trigger)/trigger*100",
+    "slot_status": {
+      "open_positions_at_entry": null,
+      "slot_overflow": null,
+      "_comment_slot_overflow": "進場時已開部位 >=5 仍進場為 true；僅記錄不列判讀"
+    }
+  },
+  "exit": {
+    "exit_date": null,
+    "paper_exit_price": null,
+    "broker_exit_price": null,
+    "exit_reason": null,
+    "_comment_exit_reason": "hard_stop/gap_stop/hard_stop_day1/trail_exit/trail_close/weak_3d/time_exit/weak_close_exit",
+    "holding_days_live": null,
+    "_comment_holding_days_live": "daemon day_num（週一至週五計數，國定假日未扣）",
+    "holding_days_trading": null,
+    "_comment_holding_days_trading": "真實交易日數（對帳時填）",
+    "tp_events": [
+      {"level": "tp1", "time": null, "price": null, "reduce": 0.25},
+      {"level": "tp2", "time": null, "price": null, "reduce": 0.35},
+      {"level": "tp3", "time": null, "price": null, "reduce": 0.20}
+    ],
+    "tp_before_stop_same_day": null,
+    "_comment_tp_before_stop_same_day": "同日先碰 TP 再碰停損（live 系統性優於回測，規格 §4 接受）；對帳單獨標註不混算"
+  },
+  "costs": {
+    "model_cost_pct": null,
+    "_comment_model_cost_pct": "模型成本：買 0.1425% + 賣 0.4425%（逐段）",
+    "actual_fee_twd": null,
+    "_comment_actual_fee_twd": "實際手續費（元）；僅記錄不列判讀"
+  },
+  "events": {
+    "dividend_adjustments": [],
+    "_comment_dividend_adjustments": "[{ex_date, factor, target}]，來自 daemon dividend_adjust 事件",
+    "unadjusted_dividend_fake_stop": null,
+    "_comment_unadjusted_dividend_fake_stop": "未折算除權息假停損發生為 true；判讀通過條件要求零發生",
+    "holiday_drift_days": null,
+    "daemon_notes": null,
+    "_comment_daemon_notes": "daemon 漏看/重啟/盲跑註記"
+  },
+  "result": {
+    "win": null,
+    "net_return_pct": null,
+    "_comment_net_return_pct": "紙上軌淨報酬%（含模型成本，逐段扣）"
+  }
+}
