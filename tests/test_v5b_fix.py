@@ -159,3 +159,115 @@ def test_select_picks_three_layers():
     sel, skip = select_picks(sigs, max_concurrent=5)
     assert [s["stock_id"] for s in sel] == ["c", "b", "e", "a", "d"]
     assert [s["stock_id"] for s in skip] == ["f"]
+
+
+# ---------- §1 除權息折算 ----------
+from r_family_engine import (  # noqa: E402
+    dividend_factor, new_r_position, r_exit_targets,
+    scale_position_for_dividend, scale_signal_for_dividend,
+)
+
+
+def test_dividend_factor_cash_hand_calc():
+    # 2454 除息日 2025-07-03 現金股利 25.00021747（事件表實值）；
+    # 假設前收 1300：f=(1300-25.00021747)/1300
+    f, reason = dividend_factor(1300.0, 25.00021747, 0.0)
+    assert reason == "ok"
+    assert abs(f - (1300.0 - 25.00021747) / 1300.0) < 1e-12
+    # 訊號 1300、停損 1261 折算後
+    sig, stop = scale_signal_for_dividend(1300.0, 1261.0, f)
+    assert sig == round(1300.0 * f, 2) == 1275.0
+    assert stop == round(1261.0 * f, 2)
+
+
+def test_dividend_factor_cash_plus_stock_same_day():
+    # 1229 除權息日 2025-07-24：現金 1.3、股票 0.5（r=0.05）
+    f, reason = dividend_factor(100.0, 1.3, 0.5)
+    assert reason == "ok"
+    assert abs(f - (98.7 / 100.0) * (1 / 1.05)) < 1e-12
+
+
+def test_dividend_factor_anomalies():
+    assert dividend_factor(None, 1.0, 0.0) == (None, "no_prev_close")
+    assert dividend_factor(0.0, 1.0, 0.0) == (None, "no_prev_close")
+    assert dividend_factor(100.0, 0.0, 0.0) == (1.0, "no_dividend")
+    assert dividend_factor(100.0, None, None) == (1.0, "no_dividend")
+    # D >= prev_close → f_cash <= 0 越界不折算
+    assert dividend_factor(10.0, 10.0, 0.0) == (None, "cash_factor_out_of_range")
+    assert dividend_factor(10.0, 12.0, 0.0) == (None, "cash_factor_out_of_range")
+    assert dividend_factor(100.0, -1.0, 0.0) == (None, "cash_factor_out_of_range")
+    assert dividend_factor(100.0, 0.0, -0.5) == (None, "stock_factor_out_of_range")
+
+
+def test_scale_position_tp_and_lines():
+    pos = new_r_position(100.0, 97.5, "2026-11-13", stock_id="2454",
+                         strategy="S2_量增突破")
+    pos["hit_tp1"] = True
+    pos["highest_close_prev"] = 108.0
+    pos["active_hard_floor"] = 101.5
+    pos["active_close_trail"] = 102.5
+    f, _ = dividend_factor(1300.0, 25.00021747, 0.0)  # ≈0.980769
+    changes = scale_position_for_dividend(pos, f)
+    assert pos["entry"] == round(100.0 * f, 2) == 98.08
+    assert pos["entry_original"] == 100.0
+    assert pos["hard_stop"] == round(97.5 * f, 2)
+    assert pos["highest_close_prev"] == round(108.0 * f, 2)
+    assert pos["active_hard_floor"] == round(101.5 * f, 2)
+    assert pos["active_close_trail"] == round(102.5 * f, 2)
+    # TP 由 entry 推導：折算後 TP1 = entry*1.06
+    tg = r_exit_targets(pos["entry"])
+    assert tg["tp1_price"] == round(pos["entry"] * 1.06, 2)
+    assert set(changes) == {"entry", "hard_stop", "highest_close_prev",
+                            "active_hard_floor", "active_close_trail"}
+    # 二次折算不覆寫 entry_original
+    scale_position_for_dividend(pos, 0.99)
+    assert pos["entry_original"] == 100.0
+
+
+def test_daemon_dividend_integration(tmp_path, monkeypatch):
+    """daemon 整合：假事件表 + 假 quotes，驗訊號/部位折算、只折一次、越界 fail-open。"""
+    import gzip
+    daemon_dir = os.path.expanduser("~/workspace/auto-detect-picks")
+    sys.path.insert(0, daemon_dir)
+    import auto_detect_picks as daemon
+
+    table_path = tmp_path / "dividend.csv.gz"
+    with gzip.open(table_path, "wt", encoding="utf-8") as fh:
+        fh.write("stock_id,date,CashExDividendTradingDate,CashEarningsDistribution,"
+                 "StockExDividendTradingDate,StockEarningsDistribution,"
+                 "CashStatutorySurplus,StockStatutorySurplus\n")
+        fh.write("2454,2025-07-11,2025-07-03,25.0,,0.0,0.0,0.0\n")
+        fh.write("9999,2025-07-11,2025-07-03,500.0,,0.0,0.0,0.0\n")  # 越界
+    monkeypatch.setattr(daemon, "DIVIDEND_TABLE", table_path)
+    monkeypatch.setattr(daemon, "EVENTS_FILE", tmp_path / "events.jsonl")
+    daemon._dividend_cache.update({"date": None, "table": {}})
+
+    today = "2025-07-03"
+    cfg = {"confirm_date": today, "picks_signals": [
+        {"stock_id": "2454", "signal": 1300.0, "stop": 1261.0,
+         "strategy": "S2_量增突破", "tier": "G"},
+        {"stock_id": "9999", "signal": 100.0, "stop": 97.0,
+         "strategy": "S2_量增突破", "tier": "G"},
+    ], "positions_ma": {}}
+    pos = new_r_position(1300.0, 1261.0, "2025-07-01", stock_id="2454",
+                         strategy="S2_量增突破")
+    state = {"positions": {"2454": pos}}
+    quotes = {"2454": {"prev_close": 1300.0}, "9999": {"prev_close": 100.0}}
+
+    cfg2, events = daemon.apply_dividend_adjustments(cfg, state, quotes, today, False)
+    f = (1300.0 - 25.0) / 1300.0
+    s2454 = cfg2["picks_signals"][0]
+    assert s2454["signal"] == round(1300.0 * f, 2) == 1275.0
+    assert s2454["stop"] == round(1261.0 * f, 2)
+    assert cfg["picks_signals"][0]["signal"] == 1300.0  # 原 cfg 不動
+    assert pos["entry"] == 1275.0 and pos["dividend_applied"] == [today]
+    kinds = [e["kind"] for e in events]
+    assert kinds.count("dividend_adjust") == 2  # 部位 + 訊號
+    assert kinds.count("dividend_skip") == 1    # 9999 越界 fail-open
+    assert cfg2["picks_signals"][1]["signal"] == 100.0  # 越界不折
+
+    # 第二輪：部位不重折、事件不重記
+    cfg3, events2 = daemon.apply_dividend_adjustments(cfg, state, quotes, today, False)
+    assert pos["entry"] == 1275.0
+    assert events2 == []
+    assert cfg3["picks_signals"][0]["signal"] == 1275.0
