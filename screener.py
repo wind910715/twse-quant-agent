@@ -11,8 +11,13 @@ from strategy_core import (
     CONFIG, STRATEGY_NAMES, calc_rsi, calc_up_down_vol_ratio, calc_volume_poc_and_max_bar,
     calc_cdp_levels, calc_position_size, calc_exit_plan as calc_pct_trailing_exit_plan,
     prepare_indicators, chip_is_positive, market_regime_ok, evaluate_candidate,
-    migrate_position_record,
+    migrate_position_record, apply_s2_vol_filter,
 )
+
+# 2026-12-12 V5b live 修復 §2.2：S2 量能濾網與 backtest/pool 共用同一份
+# （strategy_core.apply_s2_vol_filter）。env 閘門預設關閉，移植時開啟；
+# RS 掛載閘門不在 screener（1y 資料不足算 RS 面板），落在 pool/emit 路徑。
+V5B_FILTERS = os.environ.get("V5B_FILTERS", "0") == "1"
 
 POSITIONS_FILE = "active_positions.json"
 REPORT_FILE = "latest_report.json"
@@ -329,6 +334,9 @@ def main():
                 s_ret20 = (float(s_df["Close"].iloc[-1]) - float(s_df["Close"].iloc[-21])) / float(s_df["Close"].iloc[-21])
                 m_ok = market_regime_ok(bench_close, bench_ma20, s_ret20)
             sigs = evaluate_candidate(data[t_sym], sid, sname, sfx, c_info, bench_ret_20d, market_ok=m_ok, bench_series=twii_series)
+            if V5B_FILTERS and sigs:
+                vol_df = data[t_sym].dropna(subset=["Close", "Volume"])
+                sigs, _ = apply_s2_vol_filter(sigs, vol_df, len(vol_df) - 1)
             raw_candidates.extend(sigs)
     except Exception as e:
         print(f"⚠️ 批次下載異常: {e}")

@@ -26,7 +26,14 @@ from screener import build_dynamic_index_universe
 from strategy_core import (
     CONFIG, STRATEGY_NAMES as ALL_STRATEGIES, prepare_indicators,
     evaluate_candidate, market_regime_ok, simulate_exit,
+    compute_rs_panels, apply_rs_mount, apply_s2_vol_filter, s2_gap_ok,
 )
+
+# 2026-12-12 V5b live 修復 §2：V5b 凍結濾網（RS 掛載表 A＋S2 量能＋S2 Gap）
+# 以環境變數閘門控制，預設關閉、main 行為與修復前完全相同；
+# 重現 V5b Base（n=715）時設 V5B_FILTERS=1 BACKTEST_START=2016-01-01。
+V5B_FILTERS = os.environ.get("V5B_FILTERS", "0") == "1"
+BACKTEST_START = os.environ.get("BACKTEST_START", "2020-01-01")
 
 BACKTEST_FILE = "latest_backtest.json"
 # 報表層策略名單 (v3.6 更名後 SSOT 已列齊 S0/S1/S2，本名單即 SSOT 本身；
@@ -53,7 +60,7 @@ def run_portfolio_backtest() -> dict:
     universe = build_dynamic_index_universe()
     sample_items = list(universe.items())[:220]
     tickers = ["0050.TW", "^TWII"] + [f"{sid}{sfx}" for sid, (_, sfx) in sample_items]
-    data = yf.download(tickers, start="2020-01-01", group_by="ticker", threads=True, progress=False)
+    data = yf.download(tickers, start=BACKTEST_START, group_by="ticker", threads=True, progress=False)
 
     bench_df = None
     if "0050.TW" in data.columns.get_level_values(0):
@@ -72,6 +79,9 @@ def run_portfolio_backtest() -> dict:
     censored_count = 0
     skipped_portfolio_full = 0
     skipped_stock_busy = 0
+    skipped_rs_mount = 0   # V5B_FILTERS 診斷計數（關閉時恆 0）
+    skipped_s2_vol = 0
+    skipped_s2_open = 0
     open_positions = []  # [{stock_id, entry_date, exit_date}]
 
     # ---- 2026-11-14 日曆併發修復（使用者核准併進 live）----
@@ -92,6 +102,19 @@ def run_portfolio_backtest() -> dict:
         df = prepare_indicators(df_raw)
         per_stock[sid] = {"u_idx": u_idx, "sname": sname, "sfx": sfx,
                           "df_raw": df_raw, "df": df}
+
+    # V5b：RS 面板（年+季百分位，只用訊號日以前收盤價，無前視）
+    rs_year = rs_quarter = None
+    if V5B_FILTERS:
+        stock_syms = [f"{sid}{sfx}" for sid, (_, sfx) in sample_items]
+        try:
+            close_m = data.xs("Close", level=1, axis=1)
+            close_m = close_m[[c for c in stock_syms if c in close_m.columns]]
+        except Exception as e:
+            raise RuntimeError(f"V5B: 無法建立 RS 收盤價面板: {e}")
+        if close_m.empty:
+            raise RuntimeError("V5B: RS 收盤價面板為空")
+        rs_year, rs_quarter = compute_rs_panels(close_m)
 
     # 收集階段：只做訊號評估＋隔日進場確認；槽位／忙碌判定留待分配階段依序判定
     cands_by_entry = {}
@@ -117,6 +140,14 @@ def run_portfolio_backtest() -> dict:
             sigs = evaluate_candidate(df_raw.iloc[:i + 1], sid, st["sname"], st["sfx"],
                                       chip_info=None, bench_ret_20d=bench_ret20,
                                       market_ok=m_ok, require_chip=False, bench_series=twii_series)
+            if V5B_FILTERS and sigs:
+                # V5b 凍結順序：先 RS 掛載、再 S2 量能（同 variant 分支）
+                n_sigs = len(sigs)
+                sigs = apply_rs_mount(sigs, rs_year, rs_quarter, dt_idx,
+                                      f"{sid}{st['sfx']}")
+                skipped_rs_mount += n_sigs - len(sigs)
+                sigs, s2_vol_skipped = apply_s2_vol_filter(sigs, df_raw, i)
+                skipped_s2_vol += s2_vol_skipped
             if not sigs:
                 continue
             sig = sigs[0]  # 同日同股多策略只取優先序第一個, 不重複曝險
@@ -129,6 +160,9 @@ def run_portfolio_backtest() -> dict:
             n_high = float(next_bar["High"])
             n_close = float(next_bar["Close"])
             if n_open > signal_close * 1.028 or n_open <= stop_p:
+                continue
+            if V5B_FILTERS and not s2_gap_ok(sig["strategy"], signal_close, n_open):
+                skipped_s2_open += 1
                 continue
             trigger_buy = round(max(signal_close, n_open * 1.003), 2)
             if n_high < trigger_buy or n_close < n_open * 0.998:
@@ -182,6 +216,9 @@ def run_portfolio_backtest() -> dict:
                 e_stop = extra["hard_stop"]
                 if cand["n_open"] > extra["entry_price"] * 1.028 or cand["n_open"] <= e_stop:
                     continue
+                if V5B_FILTERS and not s2_gap_ok(extra["strategy"],
+                                                 extra["entry_price"], cand["n_open"]):
+                    continue
                 e_trigger = round(max(extra["entry_price"], cand["n_open"] * 1.003), 2)
                 if cand["n_high"] < e_trigger or cand["n_close"] < cand["n_open"] * 0.998:
                     continue
@@ -204,6 +241,11 @@ def run_portfolio_backtest() -> dict:
             "censored_trades_excluded": censored_count,
             "skipped_portfolio_full": skipped_portfolio_full,
             "skipped_stock_busy": skipped_stock_busy,
+            "v5b_filters": V5B_FILTERS,
+            "backtest_start": BACKTEST_START,
+            "skipped_rs_mount": skipped_rs_mount,
+            "skipped_s2_vol": skipped_s2_vol,
+            "skipped_s2_open": skipped_s2_open,
             "max_concurrent_positions": MAX_CONCURRENT,
             "slot_weight_pct": SLOT_WEIGHT * 100,
             "chip_filter_applied": False, "universe_point_in_time": False,
@@ -251,6 +293,11 @@ def run_portfolio_backtest() -> dict:
         "censored_trades_excluded": censored_count,
         "skipped_portfolio_full": skipped_portfolio_full,
         "skipped_stock_busy": skipped_stock_busy,
+        "v5b_filters": V5B_FILTERS,
+        "backtest_start": BACKTEST_START,
+        "skipped_rs_mount": skipped_rs_mount,
+        "skipped_s2_vol": skipped_s2_vol,
+        "skipped_s2_open": skipped_s2_open,
         "max_concurrent_positions": MAX_CONCURRENT,
         "slot_weight_pct": SLOT_WEIGHT * 100,
         "chip_filter_applied": False,

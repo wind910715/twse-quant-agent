@@ -58,6 +58,138 @@ STRATEGY_NAMES = [
     "S0_VCP收斂", "S1_破底翻", "S2_量增突破", "S3_起漲股", "S4_強於大盤",
 ]
 
+# ---------------------------------------------------------------- V5b 凍結濾網（共用實作）
+# 2026-12-12 V5b live 修復 §2：RS 掛載表 A＋S2 量能＋S2 開盤 Gap，
+# 自 variant/v5b-s2-vol-open 的 backtest.py 原樣搬入共用路徑，
+# backtest／screener／pool／live 進池一律呼叫同一份，不得各自複寫。
+# 凍結值：複合 RS＝(年+季)/2（缺一取其一、皆缺取 50），門檻 >=80；
+# S1 不掛，其餘 S0/S2/S3/S4 掛。S2 量能嚴格大於含 T 日 5 日均量 2.5 倍。
+RS_MOUNT_THRESHOLD = 80.0
+S2_VOL_MULT = 2.5
+S2_OPEN_GAP_LO = -0.01
+S2_OPEN_GAP_HI = 0.05
+
+RS_MOUNT = {
+    "S0_VCP收斂": True,
+    "S1_破底翻": False,
+    "S2_量增突破": True,
+    "S3_起漲股": True,
+    "S4_強於大盤": True,
+}
+
+
+def compute_rs_panels(close_m: pd.DataFrame):
+    """年+季 RS 百分位面板（R 家族口徑，與 variant backtest 逐字相同）。
+    rs_year：O'Neil 加權四季報酬 (0.4*ret63 + 0.2*ret126 + 0.2*ret189 + 0.2*ret252)
+             的全宇宙截面百分位 ×99（1-99）；rs_quarter：63 日報酬的截面百分位 ×99。
+    ret{q} = close / close.shift(q) - 1，只用當日以前的收盤價；排名為當日截面排名，
+    不含未來資料，無前視。回傳 (rs_year, rs_quarter)，皆與 close_m 同 index/columns。
+    """
+    rets = {}
+    for q in (63, 126, 189, 252):
+        rets[q] = close_m / close_m.shift(q) - 1
+    rs_weighted = 0.4 * rets[63] + 0.2 * rets[126] + 0.2 * rets[189] + 0.2 * rets[252]
+    rs_year = rs_weighted.rank(axis=1, pct=True) * 99
+    rs_quarter = rets[63].rank(axis=1, pct=True) * 99
+    return rs_year, rs_quarter
+
+
+def rs_composite(rs_year, rs_quarter, signal_date, symbol) -> float:
+    """單檔單日 RS 複合分數（面板版，只用訊號日當下已知的資料）。
+    年+季皆有取平均；缺一取其一；皆缺取 50.0（中性，掛載時 50.0 < 80 會被擋下）。
+    面板為空或日期/代號不在索引內視為缺失；NaN 視為缺失。"""
+    def _get(panel):
+        if panel is None or panel.empty:
+            return None
+        if signal_date not in panel.index or symbol not in panel.columns:
+            return None
+        v = float(panel.at[signal_date, symbol])
+        return None if pd.isna(v) else v
+
+    y, q = _get(rs_year), _get(rs_quarter)
+    if y is None and q is None:
+        return 50.0
+    if y is None:
+        return q
+    if q is None:
+        return y
+    return (y + q) / 2.0
+
+
+def rs_composite_values(rs_year, rs_quarter) -> float:
+    """RS 複合分數純量版（live 進池用；語義與面板版 rs_composite 相同）。
+    參數為 float 或 None；None／NaN 視為缺失；皆缺取 50.0、缺一取其一、皆有取平均。"""
+    import math
+
+    def _valid(v):
+        return v is not None and not (isinstance(v, float) and math.isnan(v))
+
+    has_y, has_q = _valid(rs_year), _valid(rs_quarter)
+    if not has_y and not has_q:
+        return 50.0
+    if has_y and not has_q:
+        return float(rs_year)
+    if has_q and not has_y:
+        return float(rs_quarter)
+    return (float(rs_year) + float(rs_quarter)) / 2.0
+
+
+def rs_mount_pass(strategy, rs_year, rs_quarter) -> bool:
+    """RS 掛載閘門（純量版，V5b 表 A 凍結）。
+    未掛載策略（S1 與未知策略）直接通過；掛載策略須複合 RS >= 80。"""
+    if not RS_MOUNT.get(strategy, False):
+        return True
+    return rs_composite_values(rs_year, rs_quarter) >= RS_MOUNT_THRESHOLD
+
+
+def apply_rs_mount(sigs, rs_year, rs_quarter, signal_date, symbol):
+    """分策略 RS 掛載（面板版，凍結規則）。
+    RS_MOUNT 表中標 True 的策略，其訊號須複合 RS >= RS_MOUNT_THRESHOLD 才保留；
+    未掛載策略原樣保留。回傳過濾後的新 list（不改動輸入 list 本身）。"""
+    kept = []
+    for s in sigs:
+        if not RS_MOUNT.get(s.get("strategy"), False):
+            kept.append(s)
+            continue
+        if rs_composite(rs_year, rs_quarter, signal_date, symbol) >= RS_MOUNT_THRESHOLD:
+            kept.append(s)
+    return kept
+
+
+def apply_s2_vol_filter(sigs, df_raw, i):
+    """V5b 條件 A：S2_量增突破 訊號日 T 量能須嚴格大於含 T 日 5 日均量的 2.5 倍。
+    僅處理 S2_量增突破，其他策略原樣保留；交易日不足 5 日（i < 4）視為不滿足。
+    回傳 (kept, s2_vol_skipped)。"""
+    kept = []
+    s2_vol_skipped = 0
+    for s in sigs:
+        if s.get("strategy") != "S2_量增突破":
+            kept.append(s)
+            continue
+        if i < 4:
+            s2_vol_skipped += 1
+            continue
+        vol_t = float(df_raw["Volume"].iloc[i])
+        ma5 = float(df_raw["Volume"].iloc[i - 4:i + 1].mean())
+        if vol_t > S2_VOL_MULT * ma5:
+            kept.append(s)
+        else:
+            s2_vol_skipped += 1
+    return kept, s2_vol_skipped
+
+
+def s2_gap_ok(strategy, signal_close, open_price) -> bool:
+    """S2 開盤 Gap 檢查（V5b 凍結）：非 S2 直接通過；
+    S2 須 gap = open/signal - 1 落在 [S2_OPEN_GAP_LO, S2_OPEN_GAP_HI]（含邊界）。"""
+    if strategy != "S2_量增突破":
+        return True
+    if not signal_close:
+        return False
+    # 乘法形式（與 live r_entry_check 的 open < signal*0.99 一致）：
+    # 除法形式在恰好 -1% 邊界會因浮點誤差誤擋（99/100-1 = -0.010000000000000009）。
+    return (signal_close * (1.0 + S2_OPEN_GAP_LO) <= open_price
+            <= signal_close * (1.0 + S2_OPEN_GAP_HI))
+
 
 # ---------------------------------------------------------------- indicators
 def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
