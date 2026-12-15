@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-10-31 02:11:15",
+  "generated_at": "2026-12-15 11:23:16",
   "version": "v3_strategy_optimization",
   "universe_scope": "台灣50 + 中型100 + 富櫃50 + 富櫃200 + MSCI成分股 (目前名單, 非 point-in-time)",
-  "total_trades": 1168,
-  "win_rate": 51.5,
-  "rr_ratio": 2.07,
-  "avg_win_pct": 6.0,
-  "avg_loss_pct": -2.89,
-  "cum_return_pct": 4622.47,
-  "mdd_pct": -19.51,
+  "total_trades": 720,
+  "win_rate": 59.0,
+  "rr_ratio": 1.86,
+  "avg_win_pct": 6.08,
+  "avg_loss_pct": -3.27,
+  "cum_return_pct": 2303.7,
+  "mdd_pct": -7.4,
   "by_strategy": {
     "S0_VCP收斂": {
-      "trades": 58,
-      "win_rate": 50.0,
-      "avg_return_pct": 2.23
+      "trades": 66,
+      "win_rate": 69.7,
+      "avg_return_pct": 3.18
     },
     "S1_破底翻": {
-      "trades": 49,
-      "win_rate": 65.3,
-      "avg_return_pct": 2.91
+      "trades": 116,
+      "win_rate": 53.4,
+      "avg_return_pct": 1.69
     },
     "S2_量增突破": {
-      "trades": 893,
-      "win_rate": 50.7,
-      "avg_return_pct": 1.49
+      "trades": 123,
+      "win_rate": 63.4,
+      "avg_return_pct": 2.16
     },
-    "C21_烏龜買進": {
-      "trades": 39,
-      "win_rate": 41.0,
-      "avg_return_pct": 1.72
+    "S3_起漲股": {
+      "trades": 52,
+      "win_rate": 46.2,
+      "avg_return_pct": 1.3
     },
-    "C02_領先創新高": {
-      "trades": 129,
-      "win_rate": 55.8,
-      "avg_return_pct": 2.34
+    "S4_強於大盤": {
+      "trades": 363,
+      "win_rate": 59.2,
+      "avg_return_pct": 2.44
     }
   },
   "shadow_by_strategy": {
@@ -43,44 +43,7300 @@
       "avg_return_pct": 0.0
     },
     "S1_破底翻": {
-      "trades": 14,
-      "win_rate": 71.4,
-      "avg_return_pct": 3.79
+      "trades": 23,
+      "win_rate": 73.9,
+      "avg_return_pct": 4.07
     },
     "S2_量增突破": {
-      "trades": 56,
-      "win_rate": 53.6,
-      "avg_return_pct": 3.04
+      "trades": 21,
+      "win_rate": 90.5,
+      "avg_return_pct": 5.47
     },
-    "C21_烏龜買進": {
-      "trades": 39,
-      "win_rate": 51.3,
-      "avg_return_pct": 0.95
+    "S3_起漲股": {
+      "trades": 20,
+      "win_rate": 75.0,
+      "avg_return_pct": 5.29
     },
-    "C02_領先創新高": {
-      "trades": 40,
-      "win_rate": 52.5,
-      "avg_return_pct": 0.97
+    "S4_強於大盤": {
+      "trades": 8,
+      "win_rate": 87.5,
+      "avg_return_pct": 1.84
     }
   },
   "period_split": {
     "first_half": {
-      "trades": 584,
-      "win_rate": 47.6,
-      "avg_return_pct": 1.21
+      "trades": 360,
+      "win_rate": 56.7,
+      "avg_return_pct": 2.24
     },
     "second_half": {
-      "trades": 584,
-      "win_rate": 55.5,
-      "avg_return_pct": 2.17
+      "trades": 360,
+      "win_rate": 61.4,
+      "avg_return_pct": 2.27
     }
   },
-  "censored_trades_excluded": 8,
-  "skipped_portfolio_full": 1809,
-  "skipped_stock_busy": 685,
+  "censored_trades_excluded": 0,
+  "skipped_portfolio_full": 68,
+  "skipped_stock_busy": 286,
+  "v5b_filters": true,
+  "backtest_start": "2016-01-01",
+  "skipped_rs_mount": 9772,
+  "skipped_s2_vol": 3771,
+  "skipped_s2_open": 36,
   "max_concurrent_positions": 5,
   "slot_weight_pct": 20.0,
   "chip_filter_applied": false,
   "universe_point_in_time": false,
+  "variant": "baseline",
+  "data_end": "2026-12-15",
+  "universe_count": 179,
+  "segments": {
+    "full": {
+      "trades": 720,
+      "win_rate": 59.0,
+      "avg_return_pct": 2.25,
+      "rr_ratio": 1.86,
+      "cum_return_pct": 2303.7,
+      "mdd_pct": -7.4,
+      "trades_per_year": 65.75
+    },
+    "is": {
+      "trades": 380,
+      "win_rate": 56.1,
+      "avg_return_pct": 2.17,
+      "rr_ratio": 2.0,
+      "cum_return_pct": 403.23,
+      "mdd_pct": -7.4,
+      "trades_per_year": 57.88
+    },
+    "oos": {
+      "trades": 340,
+      "win_rate": 62.4,
+      "avg_return_pct": 2.35,
+      "rr_ratio": 1.72,
+      "cum_return_pct": 377.66,
+      "mdd_pct": -6.74,
+      "trades_per_year": 77.52
+    },
+    "oos_second_half": {
+      "trades": 170,
+      "win_rate": 62.9,
+      "avg_return_pct": 2.41,
+      "rr_ratio": 1.7,
+      "cum_return_pct": 123.63,
+      "mdd_pct": -3.37,
+      "trades_per_year": 77.52
+    }
+  },
+  "variant_counters": {
+    "gap35_scaled_trades": 0,
+    "gap35_scale_min": null,
+    "gap35_scale_mean": null,
+    "gap_limit_orders": 0,
+    "gap_limit_filled": 0,
+    "gap_limit_unfilled": 0
+  },
+  "trades": [
+    {
+      "stock_id": "2345",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-08",
+      "exit_date": "2016-06-17",
+      "entry_price": 33.32,
+      "scale": 1.0,
+      "net_return_pct": 3.48,
+      "win": 1
+    },
+    {
+      "stock_id": "2395",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-08",
+      "exit_date": "2016-06-14",
+      "entry_price": 145.2,
+      "scale": 1.0,
+      "net_return_pct": -4.21,
+      "win": 0
+    },
+    {
+      "stock_id": "3045",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-08",
+      "exit_date": "2016-07-06",
+      "entry_price": 69.46,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4904",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-08",
+      "exit_date": "2016-06-13",
+      "entry_price": 48.12,
+      "scale": 1.0,
+      "net_return_pct": -2.93,
+      "win": 0
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-06-08",
+      "exit_date": "2016-06-24",
+      "entry_price": 37.13,
+      "scale": 1.0,
+      "net_return_pct": -3.22,
+      "win": 0
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-14",
+      "exit_date": "2016-08-11",
+      "entry_price": 34.3,
+      "scale": 1.0,
+      "net_return_pct": 14.87,
+      "win": 1
+    },
+    {
+      "stock_id": "2383",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-06-15",
+      "exit_date": "2016-08-31",
+      "entry_price": 47.33,
+      "scale": 1.0,
+      "net_return_pct": 17.74,
+      "win": 1
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-06-17",
+      "exit_date": "2016-06-24",
+      "entry_price": 176.08,
+      "scale": 1.0,
+      "net_return_pct": -6.25,
+      "win": 0
+    },
+    {
+      "stock_id": "6271",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-06-27",
+      "exit_date": "2016-07-20",
+      "entry_price": 81.47,
+      "scale": 1.0,
+      "net_return_pct": 3.12,
+      "win": 1
+    },
+    {
+      "stock_id": "2464",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-06-28",
+      "exit_date": "2016-07-19",
+      "entry_price": 26.46,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "4904",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-07-07",
+      "exit_date": "2016-07-13",
+      "entry_price": 49.93,
+      "scale": 1.0,
+      "net_return_pct": -2.13,
+      "win": 0
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S1_破底翻",
+      "entry_date": "2016-07-18",
+      "exit_date": "2016-07-20",
+      "entry_price": 46.42,
+      "scale": 1.0,
+      "net_return_pct": 0.41,
+      "win": 1
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-07-28",
+      "exit_date": "2016-07-29",
+      "entry_price": 74.31,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2492",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-07-28",
+      "exit_date": "2016-08-03",
+      "entry_price": 25.68,
+      "scale": 1.0,
+      "net_return_pct": 8.92,
+      "win": 1
+    },
+    {
+      "stock_id": "6239",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-07-28",
+      "exit_date": "2016-08-15",
+      "entry_price": 49.72,
+      "scale": 1.0,
+      "net_return_pct": 0.41,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-08-02",
+      "exit_date": "2016-08-12",
+      "entry_price": 70.91,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-08-03",
+      "exit_date": "2016-09-01",
+      "entry_price": 25.43,
+      "scale": 1.0,
+      "net_return_pct": 8.25,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-08-12",
+      "exit_date": "2016-08-31",
+      "entry_price": 120.22,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4938",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-08-17",
+      "exit_date": "2016-08-19",
+      "entry_price": 45.0,
+      "scale": 1.0,
+      "net_return_pct": -1.52,
+      "win": 0
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-08-24",
+      "exit_date": "2016-09-12",
+      "entry_price": 56.97,
+      "scale": 1.0,
+      "net_return_pct": 4.16,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-08-30",
+      "exit_date": "2016-08-31",
+      "entry_price": 39.57,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "5434",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-09-01",
+      "exit_date": "2016-09-02",
+      "entry_price": 50.77,
+      "scale": 1.0,
+      "net_return_pct": -3.36,
+      "win": 0
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-09-09",
+      "exit_date": "2016-09-12",
+      "entry_price": 39.71,
+      "scale": 1.0,
+      "net_return_pct": -3.68,
+      "win": 0
+    },
+    {
+      "stock_id": "4958",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-09-20",
+      "exit_date": "2016-11-02",
+      "entry_price": 46.38,
+      "scale": 1.0,
+      "net_return_pct": 2.13,
+      "win": 1
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-10-04",
+      "exit_date": "2016-10-06",
+      "entry_price": 81.74,
+      "scale": 1.0,
+      "net_return_pct": -3.59,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-10-11",
+      "exit_date": "2016-10-21",
+      "entry_price": 45.23,
+      "scale": 1.0,
+      "net_return_pct": -2.21,
+      "win": 0
+    },
+    {
+      "stock_id": "6239",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-10-25",
+      "exit_date": "2016-11-03",
+      "entry_price": 54.33,
+      "scale": 1.0,
+      "net_return_pct": -2.3,
+      "win": 0
+    },
+    {
+      "stock_id": "4938",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-10-26",
+      "exit_date": "2016-10-28",
+      "entry_price": 47.91,
+      "scale": 1.0,
+      "net_return_pct": -1.18,
+      "win": 0
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-10-27",
+      "exit_date": "2016-10-28",
+      "entry_price": 77.19,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-10-31",
+      "exit_date": "2016-11-02",
+      "entry_price": 57.42,
+      "scale": 1.0,
+      "net_return_pct": -3.32,
+      "win": 0
+    },
+    {
+      "stock_id": "2882",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-11-14",
+      "exit_date": "2016-11-18",
+      "entry_price": 28.02,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S2_量增突破",
+      "entry_date": "2016-11-17",
+      "exit_date": "2016-12-01",
+      "entry_price": 67.46,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S3_起漲股",
+      "entry_date": "2016-11-21",
+      "exit_date": "2016-11-28",
+      "entry_price": 54.15,
+      "scale": 1.0,
+      "net_return_pct": 17.24,
+      "win": 1
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2016-11-28",
+      "exit_date": "2017-01-03",
+      "entry_price": 31.72,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6505",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-12-01",
+      "exit_date": "2016-12-15",
+      "entry_price": 78.79,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2016-12-09",
+      "exit_date": "2016-12-19",
+      "entry_price": 72.64,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S3_起漲股",
+      "entry_date": "2017-01-04",
+      "exit_date": "2017-01-09",
+      "entry_price": 40.72,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2383",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-01-05",
+      "exit_date": "2017-01-11",
+      "entry_price": 71.5,
+      "scale": 1.0,
+      "net_return_pct": -1.2,
+      "win": 0
+    },
+    {
+      "stock_id": "1303",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-01-06",
+      "exit_date": "2017-01-11",
+      "entry_price": 47.91,
+      "scale": 1.0,
+      "net_return_pct": -2.11,
+      "win": 0
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-01-10",
+      "exit_date": "2017-01-16",
+      "entry_price": 25.34,
+      "scale": 1.0,
+      "net_return_pct": -2.99,
+      "win": 0
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-01-18",
+      "exit_date": "2017-01-20",
+      "entry_price": 109.37,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-01-20",
+      "exit_date": "2017-02-07",
+      "entry_price": 26.84,
+      "scale": 1.0,
+      "net_return_pct": 3.44,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-01-20",
+      "exit_date": "2017-02-06",
+      "entry_price": 118.85,
+      "scale": 1.0,
+      "net_return_pct": 16.59,
+      "win": 1
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-02-03",
+      "exit_date": "2017-02-08",
+      "entry_price": 51.81,
+      "scale": 1.0,
+      "net_return_pct": -1.31,
+      "win": 0
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-02-09",
+      "exit_date": "2017-02-14",
+      "entry_price": 33.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-02-09",
+      "exit_date": "2017-02-14",
+      "entry_price": 46.14,
+      "scale": 1.0,
+      "net_return_pct": -3.71,
+      "win": 0
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S3_起漲股",
+      "entry_date": "2017-02-10",
+      "exit_date": "2017-02-14",
+      "entry_price": 130.45,
+      "scale": 1.0,
+      "net_return_pct": -2.88,
+      "win": 0
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-02-16",
+      "exit_date": "2017-02-21",
+      "entry_price": 141.56,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-02-23",
+      "exit_date": "2017-02-24",
+      "entry_price": 148.4,
+      "scale": 1.0,
+      "net_return_pct": -2.38,
+      "win": 0
+    },
+    {
+      "stock_id": "6209",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-03-06",
+      "exit_date": "2017-03-09",
+      "entry_price": 25.21,
+      "scale": 1.0,
+      "net_return_pct": -2.16,
+      "win": 0
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-03-21",
+      "exit_date": "2017-03-23",
+      "entry_price": 52.13,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-03-23",
+      "exit_date": "2017-03-24",
+      "entry_price": 202.22,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-03-30",
+      "exit_date": "2017-04-11",
+      "entry_price": 42.95,
+      "scale": 1.0,
+      "net_return_pct": -6.25,
+      "win": 0
+    },
+    {
+      "stock_id": "5871",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-04-26",
+      "exit_date": "2017-07-17",
+      "entry_price": 39.48,
+      "scale": 1.0,
+      "net_return_pct": 12.34,
+      "win": 1
+    },
+    {
+      "stock_id": "3665",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-05-03",
+      "exit_date": "2017-05-09",
+      "entry_price": 141.1,
+      "scale": 1.0,
+      "net_return_pct": -1.11,
+      "win": 0
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-05-26",
+      "exit_date": "2017-07-05",
+      "entry_price": 198.44,
+      "scale": 1.0,
+      "net_return_pct": 9.67,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-06-05",
+      "exit_date": "2017-06-12",
+      "entry_price": 60.34,
+      "scale": 1.0,
+      "net_return_pct": 1.44,
+      "win": 1
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-06-05",
+      "exit_date": "2017-06-07",
+      "entry_price": 38.73,
+      "scale": 1.0,
+      "net_return_pct": -2.92,
+      "win": 0
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-06-06",
+      "exit_date": "2017-06-09",
+      "entry_price": 25.71,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-06-08",
+      "exit_date": "2017-06-13",
+      "entry_price": 123.82,
+      "scale": 1.0,
+      "net_return_pct": -3.31,
+      "win": 0
+    },
+    {
+      "stock_id": "4977",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-06-23",
+      "exit_date": "2017-06-29",
+      "entry_price": 66.13,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-06-27",
+      "exit_date": "2017-06-28",
+      "entry_price": 132.66,
+      "scale": 1.0,
+      "net_return_pct": -4.26,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-06-27",
+      "exit_date": "2017-07-04",
+      "entry_price": 40.37,
+      "scale": 1.0,
+      "net_return_pct": -1.81,
+      "win": 0
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-07-10",
+      "exit_date": "2017-08-04",
+      "entry_price": 112.19,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-11",
+      "exit_date": "2017-07-14",
+      "entry_price": 282.65,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-07-13",
+      "exit_date": "2017-08-10",
+      "entry_price": 126.54,
+      "scale": 1.0,
+      "net_return_pct": 14.3,
+      "win": 1
+    },
+    {
+      "stock_id": "4966",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-14",
+      "exit_date": "2017-07-20",
+      "entry_price": 355.07,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "6456",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-17",
+      "exit_date": "2017-07-20",
+      "entry_price": 200.19,
+      "scale": 1.0,
+      "net_return_pct": 1.7,
+      "win": 1
+    },
+    {
+      "stock_id": "3661",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-07-18",
+      "exit_date": "2017-07-25",
+      "entry_price": 63.34,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-20",
+      "exit_date": "2017-07-24",
+      "entry_price": 276.15,
+      "scale": 1.0,
+      "net_return_pct": -2.42,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-20",
+      "exit_date": "2017-08-01",
+      "entry_price": 44.91,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-24",
+      "exit_date": "2017-07-26",
+      "entry_price": 62.92,
+      "scale": 1.0,
+      "net_return_pct": -1.19,
+      "win": 0
+    },
+    {
+      "stock_id": "3661",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-25",
+      "exit_date": "2017-07-27",
+      "entry_price": 73.97,
+      "scale": 1.0,
+      "net_return_pct": -2.25,
+      "win": 0
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-26",
+      "exit_date": "2017-07-28",
+      "entry_price": 57.36,
+      "scale": 1.0,
+      "net_return_pct": -2.22,
+      "win": 0
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-27",
+      "exit_date": "2017-08-09",
+      "entry_price": 41.12,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6269",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-07-31",
+      "exit_date": "2017-08-10",
+      "entry_price": 89.04,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2454",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-08-02",
+      "exit_date": "2017-08-07",
+      "entry_price": 195.4,
+      "scale": 1.0,
+      "net_return_pct": -4.54,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-08-09",
+      "exit_date": "2017-08-10",
+      "entry_price": 64.88,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-08-11",
+      "exit_date": "2017-08-14",
+      "entry_price": 186.9,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-08-28",
+      "exit_date": "2017-09-07",
+      "entry_price": 363.08,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-08-29",
+      "exit_date": "2017-09-01",
+      "entry_price": 177.25,
+      "scale": 1.0,
+      "net_return_pct": 7.48,
+      "win": 1
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-08-30",
+      "exit_date": "2017-08-31",
+      "entry_price": 30.82,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-09-01",
+      "exit_date": "2017-09-25",
+      "entry_price": 31.34,
+      "scale": 1.0,
+      "net_return_pct": 10.5,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-09-04",
+      "exit_date": "2017-09-19",
+      "entry_price": 69.49,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6147",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-09-06",
+      "exit_date": "2017-09-08",
+      "entry_price": 30.93,
+      "scale": 1.0,
+      "net_return_pct": -2.03,
+      "win": 0
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-09-14",
+      "exit_date": "2017-09-26",
+      "entry_price": 153.57,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-09-15",
+      "exit_date": "2017-09-26",
+      "entry_price": 51.22,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-09-28",
+      "exit_date": "2017-10-06",
+      "entry_price": 78.34,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-10-03",
+      "exit_date": "2017-11-14",
+      "entry_price": 216.35,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-10-12",
+      "exit_date": "2017-10-13",
+      "entry_price": 104.87,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-10-12",
+      "exit_date": "2017-10-17",
+      "entry_price": 49.97,
+      "scale": 1.0,
+      "net_return_pct": 1.55,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2017-10-13",
+      "exit_date": "2017-10-27",
+      "entry_price": 50.84,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-10-13",
+      "exit_date": "2017-10-17",
+      "entry_price": 46.34,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-10-19",
+      "exit_date": "2017-10-20",
+      "entry_price": 261.12,
+      "scale": 1.0,
+      "net_return_pct": -0.6,
+      "win": 0
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-10-20",
+      "exit_date": "2017-10-24",
+      "entry_price": 38.07,
+      "scale": 1.0,
+      "net_return_pct": -1.77,
+      "win": 0
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-07",
+      "exit_date": "2017-11-09",
+      "entry_price": 121.75,
+      "scale": 1.0,
+      "net_return_pct": -3.06,
+      "win": 0
+    },
+    {
+      "stock_id": "4966",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-08",
+      "exit_date": "2017-11-09",
+      "entry_price": 468.7,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3264",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-13",
+      "exit_date": "2017-11-16",
+      "entry_price": 26.96,
+      "scale": 1.0,
+      "net_return_pct": 1.29,
+      "win": 1
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-11-16",
+      "exit_date": "2017-11-27",
+      "entry_price": 36.21,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3167",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-24",
+      "exit_date": "2017-11-27",
+      "entry_price": 34.98,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-28",
+      "exit_date": "2017-12-01",
+      "entry_price": 62.73,
+      "scale": 1.0,
+      "net_return_pct": 2.71,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2017-11-29",
+      "exit_date": "2017-11-30",
+      "entry_price": 28.83,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2481",
+      "strategy": "S2_量增突破",
+      "entry_date": "2017-11-30",
+      "exit_date": "2017-12-01",
+      "entry_price": 28.29,
+      "scale": 1.0,
+      "net_return_pct": -3.66,
+      "win": 0
+    },
+    {
+      "stock_id": "2881",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-12-04",
+      "exit_date": "2017-12-06",
+      "entry_price": 27.15,
+      "scale": 1.0,
+      "net_return_pct": -1.65,
+      "win": 0
+    },
+    {
+      "stock_id": "2882",
+      "strategy": "S1_破底翻",
+      "entry_date": "2017-12-04",
+      "exit_date": "2017-12-06",
+      "entry_price": 36.44,
+      "scale": 1.0,
+      "net_return_pct": -2.69,
+      "win": 0
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-01-04",
+      "exit_date": "2018-01-15",
+      "entry_price": 35.9,
+      "scale": 1.0,
+      "net_return_pct": 10.49,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-01-05",
+      "exit_date": "2018-01-09",
+      "entry_price": 99.15,
+      "scale": 1.0,
+      "net_return_pct": -3.77,
+      "win": 0
+    },
+    {
+      "stock_id": "2492",
+      "strategy": "S1_破底翻",
+      "entry_date": "2018-01-05",
+      "exit_date": "2018-01-08",
+      "entry_price": 86.0,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2481",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-01-05",
+      "exit_date": "2018-01-08",
+      "entry_price": 30.6,
+      "scale": 1.0,
+      "net_return_pct": -4.87,
+      "win": 0
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-01-05",
+      "exit_date": "2018-02-06",
+      "entry_price": 257.01,
+      "scale": 1.0,
+      "net_return_pct": 3.59,
+      "win": 1
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-01-08",
+      "exit_date": "2018-01-10",
+      "entry_price": 59.57,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-01-24",
+      "exit_date": "2018-01-26",
+      "entry_price": 66.74,
+      "scale": 1.0,
+      "net_return_pct": -4.06,
+      "win": 0
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-01-26",
+      "exit_date": "2018-02-01",
+      "entry_price": 58.47,
+      "scale": 1.0,
+      "net_return_pct": 10.32,
+      "win": 1
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S1_破底翻",
+      "entry_date": "2018-01-31",
+      "exit_date": "2018-02-02",
+      "entry_price": 94.13,
+      "scale": 1.0,
+      "net_return_pct": 1.33,
+      "win": 1
+    },
+    {
+      "stock_id": "6176",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-02-26",
+      "exit_date": "2018-03-02",
+      "entry_price": 58.28,
+      "scale": 1.0,
+      "net_return_pct": -1.38,
+      "win": 0
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-03-07",
+      "exit_date": "2018-03-23",
+      "entry_price": 186.08,
+      "scale": 1.0,
+      "net_return_pct": 8.77,
+      "win": 1
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S1_破底翻",
+      "entry_date": "2018-03-13",
+      "exit_date": "2018-03-20",
+      "entry_price": 103.38,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-03-15",
+      "exit_date": "2018-03-20",
+      "entry_price": 257.09,
+      "scale": 1.0,
+      "net_return_pct": -2.18,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-03-15",
+      "exit_date": "2018-03-23",
+      "entry_price": 66.83,
+      "scale": 1.0,
+      "net_return_pct": 0.94,
+      "win": 1
+    },
+    {
+      "stock_id": "3026",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-03-15",
+      "exit_date": "2018-03-23",
+      "entry_price": 69.06,
+      "scale": 1.0,
+      "net_return_pct": 7.38,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-03-20",
+      "exit_date": "2018-03-21",
+      "entry_price": 71.49,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S1_破底翻",
+      "entry_date": "2018-03-27",
+      "exit_date": "2018-03-30",
+      "entry_price": 65.89,
+      "scale": 1.0,
+      "net_return_pct": -4.08,
+      "win": 0
+    },
+    {
+      "stock_id": "6533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-03-28",
+      "exit_date": "2018-04-03",
+      "entry_price": 157.9,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3090",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-04-16",
+      "exit_date": "2018-04-20",
+      "entry_price": 33.79,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-04-17",
+      "exit_date": "2018-04-23",
+      "entry_price": 47.08,
+      "scale": 1.0,
+      "net_return_pct": 14.32,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-04-18",
+      "exit_date": "2018-04-20",
+      "entry_price": 378.7,
+      "scale": 1.0,
+      "net_return_pct": -1.34,
+      "win": 0
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-14",
+      "exit_date": "2018-05-17",
+      "entry_price": 42.16,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3026",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-15",
+      "exit_date": "2018-05-16",
+      "entry_price": 141.04,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-16",
+      "exit_date": "2018-05-17",
+      "entry_price": 249.16,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-17",
+      "exit_date": "2018-05-30",
+      "entry_price": 78.66,
+      "scale": 1.0,
+      "net_return_pct": 3.25,
+      "win": 1
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-18",
+      "exit_date": "2018-05-21",
+      "entry_price": 86.63,
+      "scale": 1.0,
+      "net_return_pct": -4.15,
+      "win": 0
+    },
+    {
+      "stock_id": "1301",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-18",
+      "exit_date": "2018-05-22",
+      "entry_price": 79.5,
+      "scale": 1.0,
+      "net_return_pct": -2.71,
+      "win": 0
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-21",
+      "exit_date": "2018-05-22",
+      "entry_price": 85.24,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "1303",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-05-21",
+      "exit_date": "2018-05-23",
+      "entry_price": 60.5,
+      "scale": 1.0,
+      "net_return_pct": -1.46,
+      "win": 0
+    },
+    {
+      "stock_id": "3030",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-06-01",
+      "exit_date": "2018-06-15",
+      "entry_price": 41.88,
+      "scale": 1.0,
+      "net_return_pct": 10.0,
+      "win": 1
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-12",
+      "entry_price": 30.75,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-07-18",
+      "exit_date": "2018-07-19",
+      "entry_price": 185.56,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-07-27",
+      "exit_date": "2018-07-30",
+      "entry_price": 146.88,
+      "scale": 1.0,
+      "net_return_pct": -2.75,
+      "win": 0
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-08-08",
+      "exit_date": "2018-08-13",
+      "entry_price": 94.03,
+      "scale": 1.0,
+      "net_return_pct": -4.26,
+      "win": 0
+    },
+    {
+      "stock_id": "3034",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-08-09",
+      "exit_date": "2018-08-16",
+      "entry_price": 88.75,
+      "scale": 1.0,
+      "net_return_pct": -4.79,
+      "win": 0
+    },
+    {
+      "stock_id": "3264",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-08-13",
+      "exit_date": "2018-08-15",
+      "entry_price": 27.94,
+      "scale": 1.0,
+      "net_return_pct": -2.84,
+      "win": 0
+    },
+    {
+      "stock_id": "2330",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-08-29",
+      "exit_date": "2018-10-08",
+      "entry_price": 212.22,
+      "scale": 1.0,
+      "net_return_pct": -4.03,
+      "win": 0
+    },
+    {
+      "stock_id": "6147",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-08-31",
+      "exit_date": "2018-09-07",
+      "entry_price": 42.39,
+      "scale": 1.0,
+      "net_return_pct": -1.17,
+      "win": 0
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-08-31",
+      "exit_date": "2018-09-06",
+      "entry_price": 345.61,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1216",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2018-09-19",
+      "exit_date": "2018-10-02",
+      "entry_price": 58.26,
+      "scale": 1.0,
+      "net_return_pct": -2.15,
+      "win": 0
+    },
+    {
+      "stock_id": "2027",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-09-20",
+      "exit_date": "2018-09-26",
+      "entry_price": 27.85,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6176",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-10-23",
+      "exit_date": "2018-10-26",
+      "entry_price": 55.48,
+      "scale": 1.0,
+      "net_return_pct": -4.05,
+      "win": 0
+    },
+    {
+      "stock_id": "6271",
+      "strategy": "S3_起漲股",
+      "entry_date": "2018-11-15",
+      "exit_date": "2018-11-21",
+      "entry_price": 92.34,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S2_量增突破",
+      "entry_date": "2018-11-19",
+      "exit_date": "2018-11-20",
+      "entry_price": 64.65,
+      "scale": 1.0,
+      "net_return_pct": -3.25,
+      "win": 0
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2018-12-03",
+      "exit_date": "2018-12-05",
+      "entry_price": 102.57,
+      "scale": 1.0,
+      "net_return_pct": -6.04,
+      "win": 0
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S1_破底翻",
+      "entry_date": "2018-12-12",
+      "exit_date": "2018-12-17",
+      "entry_price": 59.44,
+      "scale": 1.0,
+      "net_return_pct": -2.38,
+      "win": 0
+    },
+    {
+      "stock_id": "2308",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-01-08",
+      "exit_date": "2019-03-12",
+      "entry_price": 118.53,
+      "scale": 1.0,
+      "net_return_pct": 2.55,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-01-15",
+      "exit_date": "2019-01-30",
+      "entry_price": 51.0,
+      "scale": 1.0,
+      "net_return_pct": 2.24,
+      "win": 1
+    },
+    {
+      "stock_id": "6278",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-01-22",
+      "exit_date": "2019-01-25",
+      "entry_price": 29.77,
+      "scale": 1.0,
+      "net_return_pct": 8.58,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-02-11",
+      "exit_date": "2019-03-06",
+      "entry_price": 46.5,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-02-11",
+      "exit_date": "2019-02-25",
+      "entry_price": 43.22,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-02-13",
+      "exit_date": "2019-02-19",
+      "entry_price": 32.37,
+      "scale": 1.0,
+      "net_return_pct": 0.77,
+      "win": 1
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S3_起漲股",
+      "entry_date": "2019-02-14",
+      "exit_date": "2019-02-26",
+      "entry_price": 177.12,
+      "scale": 1.0,
+      "net_return_pct": 2.22,
+      "win": 1
+    },
+    {
+      "stock_id": "6209",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-02-19",
+      "exit_date": "2019-02-22",
+      "entry_price": 30.56,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4979",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-02-22",
+      "exit_date": "2019-02-27",
+      "entry_price": 25.87,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-02-26",
+      "exit_date": "2019-03-05",
+      "entry_price": 27.49,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6415",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-03-04",
+      "exit_date": "2019-03-07",
+      "entry_price": 131.58,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S3_起漲股",
+      "entry_date": "2019-03-06",
+      "exit_date": "2019-03-07",
+      "entry_price": 270.75,
+      "scale": 1.0,
+      "net_return_pct": -4.42,
+      "win": 0
+    },
+    {
+      "stock_id": "6456",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-03-11",
+      "exit_date": "2019-03-15",
+      "entry_price": 97.69,
+      "scale": 1.0,
+      "net_return_pct": -1.82,
+      "win": 0
+    },
+    {
+      "stock_id": "2383",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-03-15",
+      "exit_date": "2019-03-20",
+      "entry_price": 78.69,
+      "scale": 1.0,
+      "net_return_pct": -1.3,
+      "win": 0
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-03-15",
+      "exit_date": "2019-03-25",
+      "entry_price": 188.01,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-03-18",
+      "exit_date": "2019-03-22",
+      "entry_price": 88.78,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-03-18",
+      "exit_date": "2019-05-09",
+      "entry_price": 60.52,
+      "scale": 1.0,
+      "net_return_pct": 16.64,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-03-18",
+      "exit_date": "2019-03-29",
+      "entry_price": 34.79,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-03-20",
+      "exit_date": "2019-04-03",
+      "entry_price": 73.01,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-03-22",
+      "exit_date": "2019-03-25",
+      "entry_price": 59.38,
+      "scale": 1.0,
+      "net_return_pct": -3.68,
+      "win": 0
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-03-29",
+      "exit_date": "2019-04-01",
+      "entry_price": 102.29,
+      "scale": 1.0,
+      "net_return_pct": -4.0,
+      "win": 0
+    },
+    {
+      "stock_id": "2377",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-04-01",
+      "exit_date": "2019-04-10",
+      "entry_price": 61.95,
+      "scale": 1.0,
+      "net_return_pct": -3.14,
+      "win": 0
+    },
+    {
+      "stock_id": "5871",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-04-03",
+      "exit_date": "2019-04-18",
+      "entry_price": 75.06,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-04-09",
+      "exit_date": "2019-04-19",
+      "entry_price": 358.0,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "4958",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-04-11",
+      "exit_date": "2019-05-10",
+      "entry_price": 76.53,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-04-12",
+      "exit_date": "2019-04-18",
+      "entry_price": 33.52,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3023",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-04-23",
+      "exit_date": "2019-04-26",
+      "entry_price": 85.2,
+      "scale": 1.0,
+      "net_return_pct": -1.33,
+      "win": 0
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-04-25",
+      "exit_date": "2019-04-30",
+      "entry_price": 81.61,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8039",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-05-07",
+      "exit_date": "2019-05-14",
+      "entry_price": 31.78,
+      "scale": 1.0,
+      "net_return_pct": -5.73,
+      "win": 0
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-05-08",
+      "exit_date": "2019-05-09",
+      "entry_price": 163.97,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-06-13",
+      "exit_date": "2019-06-17",
+      "entry_price": 119.37,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-06-20",
+      "exit_date": "2019-06-26",
+      "entry_price": 31.97,
+      "scale": 1.0,
+      "net_return_pct": -3.24,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-06-26",
+      "exit_date": "2019-07-02",
+      "entry_price": 72.16,
+      "scale": 1.0,
+      "net_return_pct": 2.44,
+      "win": 1
+    },
+    {
+      "stock_id": "6415",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-06-27",
+      "exit_date": "2019-07-01",
+      "entry_price": 139.12,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-02",
+      "exit_date": "2019-07-04",
+      "entry_price": 58.09,
+      "scale": 1.0,
+      "net_return_pct": -2.0,
+      "win": 0
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-07-02",
+      "exit_date": "2019-07-03",
+      "entry_price": 100.43,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-04",
+      "exit_date": "2019-08-23",
+      "entry_price": 37.55,
+      "scale": 1.0,
+      "net_return_pct": 24.03,
+      "win": 1
+    },
+    {
+      "stock_id": "6278",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-07-09",
+      "exit_date": "2019-08-02",
+      "entry_price": 46.2,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-10",
+      "exit_date": "2019-07-17",
+      "entry_price": 38.86,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-10",
+      "exit_date": "2019-07-16",
+      "entry_price": 227.97,
+      "scale": 1.0,
+      "net_return_pct": 2.35,
+      "win": 1
+    },
+    {
+      "stock_id": "2454",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-11",
+      "exit_date": "2019-07-15",
+      "entry_price": 222.23,
+      "scale": 1.0,
+      "net_return_pct": -2.78,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-15",
+      "exit_date": "2019-08-01",
+      "entry_price": 58.07,
+      "scale": 1.0,
+      "net_return_pct": 8.8,
+      "win": 1
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-17",
+      "exit_date": "2019-08-28",
+      "entry_price": 43.32,
+      "scale": 1.0,
+      "net_return_pct": 18.72,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-07-18",
+      "exit_date": "2019-07-30",
+      "entry_price": 105.25,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2454",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-08-20",
+      "exit_date": "2019-08-22",
+      "entry_price": 244.42,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "6672",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-08-21",
+      "exit_date": "2019-08-26",
+      "entry_price": 69.98,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-08-22",
+      "exit_date": "2019-08-26",
+      "entry_price": 44.96,
+      "scale": 1.0,
+      "net_return_pct": -4.28,
+      "win": 0
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-09-17",
+      "exit_date": "2019-10-08",
+      "entry_price": 40.61,
+      "scale": 1.0,
+      "net_return_pct": 3.38,
+      "win": 1
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-09-20",
+      "exit_date": "2019-09-25",
+      "entry_price": 75.19,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-09-20",
+      "exit_date": "2019-09-25",
+      "entry_price": 235.88,
+      "scale": 1.0,
+      "net_return_pct": -3.19,
+      "win": 0
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-09-23",
+      "exit_date": "2019-09-25",
+      "entry_price": 99.63,
+      "scale": 1.0,
+      "net_return_pct": -4.72,
+      "win": 0
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-09-23",
+      "exit_date": "2019-09-24",
+      "entry_price": 256.11,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "2492",
+      "strategy": "S1_破底翻",
+      "entry_date": "2019-09-27",
+      "exit_date": "2019-11-07",
+      "entry_price": 141.23,
+      "scale": 1.0,
+      "net_return_pct": 2.66,
+      "win": 1
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-10-03",
+      "exit_date": "2019-10-09",
+      "entry_price": 26.49,
+      "scale": 1.0,
+      "net_return_pct": -2.12,
+      "win": 0
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-10-09",
+      "exit_date": "2019-10-16",
+      "entry_price": 130.68,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-10-09",
+      "exit_date": "2019-10-16",
+      "entry_price": 194.48,
+      "scale": 1.0,
+      "net_return_pct": -2.2,
+      "win": 0
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-10-16",
+      "exit_date": "2019-10-18",
+      "entry_price": 239.69,
+      "scale": 1.0,
+      "net_return_pct": -2.45,
+      "win": 0
+    },
+    {
+      "stock_id": "4958",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-10-21",
+      "exit_date": "2019-11-13",
+      "entry_price": 105.17,
+      "scale": 1.0,
+      "net_return_pct": 8.78,
+      "win": 1
+    },
+    {
+      "stock_id": "3034",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-10-24",
+      "exit_date": "2019-10-25",
+      "entry_price": 125.23,
+      "scale": 1.0,
+      "net_return_pct": -3.85,
+      "win": 0
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S3_起漲股",
+      "entry_date": "2019-10-24",
+      "exit_date": "2019-10-29",
+      "entry_price": 51.66,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6257",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-10-28",
+      "exit_date": "2019-10-31",
+      "entry_price": 26.48,
+      "scale": 1.0,
+      "net_return_pct": -2.34,
+      "win": 0
+    },
+    {
+      "stock_id": "6278",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-10-30",
+      "exit_date": "2019-11-07",
+      "entry_price": 71.49,
+      "scale": 1.0,
+      "net_return_pct": -4.18,
+      "win": 0
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-10-31",
+      "exit_date": "2019-11-11",
+      "entry_price": 137.11,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6269",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-11-01",
+      "exit_date": "2019-11-06",
+      "entry_price": 89.9,
+      "scale": 1.0,
+      "net_return_pct": -1.76,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-11-11",
+      "exit_date": "2019-11-14",
+      "entry_price": 96.46,
+      "scale": 1.0,
+      "net_return_pct": -5.17,
+      "win": 0
+    },
+    {
+      "stock_id": "8150",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-11-11",
+      "exit_date": "2019-11-14",
+      "entry_price": 25.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3661",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-11-13",
+      "exit_date": "2019-11-19",
+      "entry_price": 198.96,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "4938",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-11-13",
+      "exit_date": "2020-01-06",
+      "entry_price": 46.27,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-11-14",
+      "exit_date": "2019-11-19",
+      "entry_price": 40.58,
+      "scale": 1.0,
+      "net_return_pct": -1.28,
+      "win": 0
+    },
+    {
+      "stock_id": "6415",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-11-14",
+      "exit_date": "2019-11-18",
+      "entry_price": 233.41,
+      "scale": 1.0,
+      "net_return_pct": -2.61,
+      "win": 0
+    },
+    {
+      "stock_id": "3189",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-11-20",
+      "exit_date": "2019-11-22",
+      "entry_price": 44.94,
+      "scale": 1.0,
+      "net_return_pct": -1.86,
+      "win": 0
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2019-12-10",
+      "exit_date": "2020-01-08",
+      "entry_price": 119.26,
+      "scale": 1.0,
+      "net_return_pct": 4.03,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-12-13",
+      "exit_date": "2020-01-06",
+      "entry_price": 410.78,
+      "scale": 1.0,
+      "net_return_pct": 14.24,
+      "win": 1
+    },
+    {
+      "stock_id": "2330",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-12-17",
+      "exit_date": "2019-12-20",
+      "entry_price": 291.96,
+      "scale": 1.0,
+      "net_return_pct": -1.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2492",
+      "strategy": "S2_量增突破",
+      "entry_date": "2019-12-25",
+      "exit_date": "2020-01-07",
+      "entry_price": 173.95,
+      "scale": 1.0,
+      "net_return_pct": 10.44,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2019-12-26",
+      "exit_date": "2020-01-07",
+      "entry_price": 178.4,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-01-07",
+      "exit_date": "2020-01-30",
+      "entry_price": 53.48,
+      "scale": 1.0,
+      "net_return_pct": 16.32,
+      "win": 1
+    },
+    {
+      "stock_id": "8039",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-01-08",
+      "exit_date": "2020-01-30",
+      "entry_price": 36.94,
+      "scale": 1.0,
+      "net_return_pct": -7.28,
+      "win": 0
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-01-17",
+      "exit_date": "2020-01-30",
+      "entry_price": 39.2,
+      "scale": 1.0,
+      "net_return_pct": -0.84,
+      "win": 0
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-01-17",
+      "exit_date": "2020-01-30",
+      "entry_price": 91.73,
+      "scale": 1.0,
+      "net_return_pct": -7.6,
+      "win": 0
+    },
+    {
+      "stock_id": "4977",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-01-17",
+      "exit_date": "2020-01-30",
+      "entry_price": 98.91,
+      "scale": 1.0,
+      "net_return_pct": -8.52,
+      "win": 0
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2020-02-17",
+      "exit_date": "2020-02-18",
+      "entry_price": 65.92,
+      "scale": 1.0,
+      "net_return_pct": -3.62,
+      "win": 0
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-02-20",
+      "exit_date": "2020-02-25",
+      "entry_price": 123.32,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-02-20",
+      "exit_date": "2020-02-24",
+      "entry_price": 84.23,
+      "scale": 1.0,
+      "net_return_pct": -3.79,
+      "win": 0
+    },
+    {
+      "stock_id": "4966",
+      "strategy": "S1_破底翻",
+      "entry_date": "2020-03-06",
+      "exit_date": "2020-03-09",
+      "entry_price": 613.13,
+      "scale": 1.0,
+      "net_return_pct": -3.5,
+      "win": 0
+    },
+    {
+      "stock_id": "3042",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-04-16",
+      "exit_date": "2020-04-21",
+      "entry_price": 39.79,
+      "scale": 1.0,
+      "net_return_pct": 10.47,
+      "win": 1
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-04-27",
+      "exit_date": "2020-05-08",
+      "entry_price": 66.35,
+      "scale": 1.0,
+      "net_return_pct": 17.54,
+      "win": 1
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-04-29",
+      "exit_date": "2020-05-11",
+      "entry_price": 33.56,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2020-05-04",
+      "exit_date": "2020-05-15",
+      "entry_price": 127.17,
+      "scale": 1.0,
+      "net_return_pct": 2.68,
+      "win": 1
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-06",
+      "exit_date": "2020-05-13",
+      "entry_price": 153.99,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2383",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-07",
+      "exit_date": "2020-05-18",
+      "entry_price": 113.09,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-13",
+      "exit_date": "2020-05-15",
+      "entry_price": 29.83,
+      "scale": 1.0,
+      "net_return_pct": -3.8,
+      "win": 0
+    },
+    {
+      "stock_id": "5269",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-20",
+      "exit_date": "2020-05-27",
+      "entry_price": 990.53,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2382",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-21",
+      "exit_date": "2020-06-15",
+      "entry_price": 47.44,
+      "scale": 1.0,
+      "net_return_pct": -3.48,
+      "win": 0
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-29",
+      "exit_date": "2020-07-13",
+      "entry_price": 198.23,
+      "scale": 1.0,
+      "net_return_pct": 16.07,
+      "win": 1
+    },
+    {
+      "stock_id": "2368",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-05-29",
+      "exit_date": "2020-06-02",
+      "entry_price": 35.81,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3189",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-06-11",
+      "exit_date": "2020-06-15",
+      "entry_price": 52.61,
+      "scale": 1.0,
+      "net_return_pct": 2.44,
+      "win": 1
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-06-22",
+      "exit_date": "2020-07-17",
+      "entry_price": 215.17,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6278",
+      "strategy": "S3_起漲股",
+      "entry_date": "2020-06-22",
+      "exit_date": "2020-06-29",
+      "entry_price": 91.74,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6209",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-06-22",
+      "exit_date": "2020-06-23",
+      "entry_price": 30.42,
+      "scale": 1.0,
+      "net_return_pct": -5.15,
+      "win": 0
+    },
+    {
+      "stock_id": "6533",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2020-06-23",
+      "exit_date": "2020-06-29",
+      "entry_price": 130.19,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2454",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-06-24",
+      "exit_date": "2020-07-10",
+      "entry_price": 397.44,
+      "scale": 1.0,
+      "net_return_pct": 9.53,
+      "win": 1
+    },
+    {
+      "stock_id": "3042",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2020-07-01",
+      "exit_date": "2020-07-07",
+      "entry_price": 45.06,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4979",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-07-02",
+      "exit_date": "2020-07-10",
+      "entry_price": 26.3,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-07-08",
+      "exit_date": "2020-07-10",
+      "entry_price": 49.57,
+      "scale": 1.0,
+      "net_return_pct": -4.22,
+      "win": 0
+    },
+    {
+      "stock_id": "2464",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-07-10",
+      "exit_date": "2020-07-13",
+      "entry_price": 43.07,
+      "scale": 1.0,
+      "net_return_pct": -1.77,
+      "win": 0
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-07-13",
+      "exit_date": "2020-07-15",
+      "entry_price": 383.0,
+      "scale": 1.0,
+      "net_return_pct": 0.41,
+      "win": 1
+    },
+    {
+      "stock_id": "2368",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-07-22",
+      "exit_date": "2020-07-24",
+      "entry_price": 40.33,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-08-04",
+      "exit_date": "2020-08-13",
+      "entry_price": 57.8,
+      "scale": 1.0,
+      "net_return_pct": 15.77,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-08-05",
+      "exit_date": "2020-08-10",
+      "entry_price": 49.86,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2368",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-08-17",
+      "exit_date": "2020-08-20",
+      "entry_price": 51.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-08-18",
+      "exit_date": "2020-08-20",
+      "entry_price": 25.92,
+      "scale": 1.0,
+      "net_return_pct": -3.4,
+      "win": 0
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S1_破底翻",
+      "entry_date": "2020-08-25",
+      "exit_date": "2020-08-27",
+      "entry_price": 53.72,
+      "scale": 1.0,
+      "net_return_pct": 1.89,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-10-14",
+      "exit_date": "2020-10-16",
+      "entry_price": 76.83,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2368",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-10-20",
+      "exit_date": "2020-10-21",
+      "entry_price": 49.16,
+      "scale": 1.0,
+      "net_return_pct": -3.19,
+      "win": 0
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-11-04",
+      "exit_date": "2020-11-11",
+      "entry_price": 65.65,
+      "scale": 1.0,
+      "net_return_pct": 10.27,
+      "win": 1
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-11-18",
+      "exit_date": "2020-11-24",
+      "entry_price": 110.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-11-23",
+      "exit_date": "2020-11-25",
+      "entry_price": 261.92,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2303",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-11-26",
+      "exit_date": "2020-12-10",
+      "entry_price": 28.62,
+      "scale": 1.0,
+      "net_return_pct": 15.34,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-11-27",
+      "exit_date": "2020-12-11",
+      "entry_price": 426.27,
+      "scale": 1.0,
+      "net_return_pct": 15.36,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S2_量增突破",
+      "entry_date": "2020-12-02",
+      "exit_date": "2020-12-07",
+      "entry_price": 111.82,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2308",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-04",
+      "exit_date": "2021-01-18",
+      "entry_price": 212.64,
+      "scale": 1.0,
+      "net_return_pct": 15.17,
+      "win": 1
+    },
+    {
+      "stock_id": "2327",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-14",
+      "exit_date": "2020-12-15",
+      "entry_price": 117.23,
+      "scale": 1.0,
+      "net_return_pct": -3.75,
+      "win": 0
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-15",
+      "exit_date": "2020-12-17",
+      "entry_price": 257.06,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3034",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-29",
+      "exit_date": "2021-01-05",
+      "entry_price": 221.43,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2481",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-29",
+      "exit_date": "2021-01-05",
+      "entry_price": 43.71,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2020-12-29",
+      "exit_date": "2020-12-31",
+      "entry_price": 38.23,
+      "scale": 1.0,
+      "net_return_pct": -4.19,
+      "win": 0
+    },
+    {
+      "stock_id": "2395",
+      "strategy": "S1_破底翻",
+      "entry_date": "2020-12-31",
+      "exit_date": "2021-01-05",
+      "entry_price": 276.21,
+      "scale": 1.0,
+      "net_return_pct": -3.51,
+      "win": 0
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-01-05",
+      "exit_date": "2021-01-07",
+      "entry_price": 152.92,
+      "scale": 1.0,
+      "net_return_pct": -3.93,
+      "win": 0
+    },
+    {
+      "stock_id": "3661",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2021-01-05",
+      "exit_date": "2021-01-12",
+      "entry_price": 649.41,
+      "scale": 1.0,
+      "net_return_pct": 10.95,
+      "win": 1
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-01-07",
+      "exit_date": "2021-01-25",
+      "entry_price": 181.3,
+      "scale": 1.0,
+      "net_return_pct": 10.27,
+      "win": 1
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-01-07",
+      "exit_date": "2021-01-25",
+      "entry_price": 218.94,
+      "scale": 1.0,
+      "net_return_pct": 19.78,
+      "win": 1
+    },
+    {
+      "stock_id": "6415",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-01-11",
+      "exit_date": "2021-01-15",
+      "entry_price": 619.88,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-01-13",
+      "exit_date": "2021-01-18",
+      "entry_price": 93.85,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-01-22",
+      "exit_date": "2021-01-26",
+      "entry_price": 373.16,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-01-25",
+      "exit_date": "2021-01-26",
+      "entry_price": 317.05,
+      "scale": 1.0,
+      "net_return_pct": -4.58,
+      "win": 0
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-01-27",
+      "exit_date": "2021-01-28",
+      "entry_price": 152.16,
+      "scale": 1.0,
+      "net_return_pct": -4.07,
+      "win": 0
+    },
+    {
+      "stock_id": "3034",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-02-18",
+      "exit_date": "2021-02-23",
+      "entry_price": 332.77,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-02-19",
+      "exit_date": "2021-02-23",
+      "entry_price": 45.56,
+      "scale": 1.0,
+      "net_return_pct": -2.87,
+      "win": 0
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-02-19",
+      "exit_date": "2021-02-23",
+      "entry_price": 248.49,
+      "scale": 1.0,
+      "net_return_pct": -1.28,
+      "win": 0
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-02-23",
+      "exit_date": "2021-02-26",
+      "entry_price": 71.5,
+      "scale": 1.0,
+      "net_return_pct": 7.7,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-03-10",
+      "exit_date": "2021-03-16",
+      "entry_price": 67.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2426",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-03-18",
+      "exit_date": "2021-03-23",
+      "entry_price": 26.13,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-03-30",
+      "exit_date": "2021-04-09",
+      "entry_price": 566.35,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-08",
+      "exit_date": "2021-04-14",
+      "entry_price": 108.74,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8021",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-09",
+      "exit_date": "2021-04-13",
+      "entry_price": 32.68,
+      "scale": 1.0,
+      "net_return_pct": 8.61,
+      "win": 1
+    },
+    {
+      "stock_id": "2467",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-14",
+      "exit_date": "2021-04-16",
+      "entry_price": 43.07,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-15",
+      "exit_date": "2021-04-23",
+      "entry_price": 51.4,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2615",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-15",
+      "exit_date": "2021-04-23",
+      "entry_price": 39.04,
+      "scale": 1.0,
+      "net_return_pct": 15.86,
+      "win": 1
+    },
+    {
+      "stock_id": "2002",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-20",
+      "exit_date": "2021-04-23",
+      "entry_price": 32.29,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-04-29",
+      "exit_date": "2021-05-04",
+      "entry_price": 90.42,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-01",
+      "exit_date": "2021-06-04",
+      "entry_price": 72.93,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6672",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-03",
+      "exit_date": "2021-06-08",
+      "entry_price": 91.55,
+      "scale": 1.0,
+      "net_return_pct": 6.08,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-10",
+      "exit_date": "2021-06-11",
+      "entry_price": 114.89,
+      "scale": 1.0,
+      "net_return_pct": -3.71,
+      "win": 0
+    },
+    {
+      "stock_id": "2481",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-06-18",
+      "exit_date": "2021-06-21",
+      "entry_price": 54.89,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-06-21",
+      "exit_date": "2021-07-02",
+      "entry_price": 67.94,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-21",
+      "exit_date": "2021-07-21",
+      "entry_price": 61.15,
+      "scale": 1.0,
+      "net_return_pct": 14.81,
+      "win": 1
+    },
+    {
+      "stock_id": "2481",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-22",
+      "exit_date": "2021-07-01",
+      "entry_price": 57.16,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-06-24",
+      "exit_date": "2021-07-01",
+      "entry_price": 148.22,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-06-28",
+      "exit_date": "2021-06-29",
+      "entry_price": 128.01,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-06-30",
+      "exit_date": "2021-07-01",
+      "entry_price": 133.57,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6672",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-07",
+      "exit_date": "2021-07-09",
+      "entry_price": 133.2,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-07",
+      "exit_date": "2021-07-09",
+      "entry_price": 45.73,
+      "scale": 1.0,
+      "net_return_pct": 7.27,
+      "win": 1
+    },
+    {
+      "stock_id": "3189",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-08",
+      "exit_date": "2021-07-13",
+      "entry_price": 143.42,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-07-08",
+      "exit_date": "2021-07-09",
+      "entry_price": 73.09,
+      "scale": 1.0,
+      "net_return_pct": -4.21,
+      "win": 0
+    },
+    {
+      "stock_id": "6672",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-09",
+      "exit_date": "2021-07-14",
+      "entry_price": 137.15,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-12",
+      "exit_date": "2021-07-13",
+      "entry_price": 97.8,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-14",
+      "exit_date": "2021-07-15",
+      "entry_price": 102.81,
+      "scale": 1.0,
+      "net_return_pct": -5.11,
+      "win": 0
+    },
+    {
+      "stock_id": "2881",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-15",
+      "exit_date": "2021-07-27",
+      "entry_price": 48.15,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-07-15",
+      "exit_date": "2021-07-23",
+      "entry_price": 111.28,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "1565",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-07-20",
+      "exit_date": "2021-07-26",
+      "entry_price": 272.45,
+      "scale": 1.0,
+      "net_return_pct": 2.29,
+      "win": 1
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-08-10",
+      "exit_date": "2021-08-12",
+      "entry_price": 52.65,
+      "scale": 1.0,
+      "net_return_pct": -4.1,
+      "win": 0
+    },
+    {
+      "stock_id": "3264",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-08-30",
+      "exit_date": "2021-09-02",
+      "entry_price": 56.54,
+      "scale": 1.0,
+      "net_return_pct": -3.93,
+      "win": 0
+    },
+    {
+      "stock_id": "5347",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-09-07",
+      "exit_date": "2021-09-08",
+      "entry_price": 134.49,
+      "scale": 1.0,
+      "net_return_pct": -4.25,
+      "win": 0
+    },
+    {
+      "stock_id": "2881",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-09-16",
+      "exit_date": "2021-09-17",
+      "entry_price": 56.4,
+      "scale": 1.0,
+      "net_return_pct": -2.68,
+      "win": 0
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S3_起漲股",
+      "entry_date": "2021-09-28",
+      "exit_date": "2021-09-29",
+      "entry_price": 360.21,
+      "scale": 1.0,
+      "net_return_pct": -3.25,
+      "win": 0
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-10-25",
+      "exit_date": "2021-10-27",
+      "entry_price": 445.93,
+      "scale": 1.0,
+      "net_return_pct": 1.91,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-10-27",
+      "exit_date": "2021-10-28",
+      "entry_price": 28.82,
+      "scale": 1.0,
+      "net_return_pct": 2.68,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-10-28",
+      "exit_date": "2021-11-18",
+      "entry_price": 159.55,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S1_破底翻",
+      "entry_date": "2021-10-28",
+      "exit_date": "2021-11-02",
+      "entry_price": 64.69,
+      "scale": 1.0,
+      "net_return_pct": -3.77,
+      "win": 0
+    },
+    {
+      "stock_id": "6415",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-01",
+      "exit_date": "2021-11-22",
+      "entry_price": 1106.43,
+      "scale": 1.0,
+      "net_return_pct": 9.48,
+      "win": 1
+    },
+    {
+      "stock_id": "5871",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-01",
+      "exit_date": "2021-11-03",
+      "entry_price": 194.16,
+      "scale": 1.0,
+      "net_return_pct": -3.47,
+      "win": 0
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-03",
+      "exit_date": "2021-11-08",
+      "entry_price": 463.42,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-03",
+      "exit_date": "2021-11-29",
+      "entry_price": 72.62,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2357",
+      "strategy": "S3_起漲股",
+      "entry_date": "2021-11-08",
+      "exit_date": "2021-11-11",
+      "entry_price": 264.13,
+      "scale": 1.0,
+      "net_return_pct": -1.96,
+      "win": 0
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2021-11-10",
+      "exit_date": "2021-11-12",
+      "entry_price": 80.1,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-11-22",
+      "exit_date": "2021-11-25",
+      "entry_price": 107.56,
+      "scale": 1.0,
+      "net_return_pct": 1.31,
+      "win": 1
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-24",
+      "exit_date": "2021-12-14",
+      "entry_price": 146.77,
+      "scale": 1.0,
+      "net_return_pct": 29.66,
+      "win": 1
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-25",
+      "exit_date": "2021-11-26",
+      "entry_price": 108.58,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-26",
+      "exit_date": "2021-11-29",
+      "entry_price": 208.05,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-29",
+      "exit_date": "2021-12-09",
+      "entry_price": 209.38,
+      "scale": 1.0,
+      "net_return_pct": 14.59,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-11-30",
+      "exit_date": "2021-12-02",
+      "entry_price": 196.72,
+      "scale": 1.0,
+      "net_return_pct": 0.41,
+      "win": 1
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-12-07",
+      "exit_date": "2021-12-14",
+      "entry_price": 124.6,
+      "scale": 1.0,
+      "net_return_pct": -4.06,
+      "win": 0
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2021-12-21",
+      "exit_date": "2021-12-28",
+      "entry_price": 204.56,
+      "scale": 1.0,
+      "net_return_pct": 8.56,
+      "win": 1
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S2_量增突破",
+      "entry_date": "2021-12-22",
+      "exit_date": "2021-12-24",
+      "entry_price": 73.58,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S3_起漲股",
+      "entry_date": "2021-12-28",
+      "exit_date": "2022-01-03",
+      "entry_price": 404.57,
+      "scale": 1.0,
+      "net_return_pct": -2.28,
+      "win": 0
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-01-06",
+      "exit_date": "2022-01-07",
+      "entry_price": 497.05,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-01-12",
+      "exit_date": "2022-01-19",
+      "entry_price": 66.35,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8150",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-01-13",
+      "exit_date": "2022-01-18",
+      "entry_price": 39.35,
+      "scale": 1.0,
+      "net_return_pct": -5.0,
+      "win": 0
+    },
+    {
+      "stock_id": "2368",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2022-01-18",
+      "exit_date": "2022-01-20",
+      "entry_price": 82.01,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-01-20",
+      "exit_date": "2022-01-25",
+      "entry_price": 88.15,
+      "scale": 1.0,
+      "net_return_pct": -3.68,
+      "win": 0
+    },
+    {
+      "stock_id": "3665",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-01-25",
+      "exit_date": "2022-02-09",
+      "entry_price": 243.32,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-02-08",
+      "exit_date": "2022-02-10",
+      "entry_price": 212.78,
+      "scale": 1.0,
+      "net_return_pct": -2.17,
+      "win": 0
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-02-17",
+      "exit_date": "2022-02-24",
+      "entry_price": 418.32,
+      "scale": 1.0,
+      "net_return_pct": -3.49,
+      "win": 0
+    },
+    {
+      "stock_id": "2618",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-02-18",
+      "exit_date": "2022-02-21",
+      "entry_price": 28.52,
+      "scale": 1.0,
+      "net_return_pct": -3.07,
+      "win": 0
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-03-02",
+      "exit_date": "2022-03-07",
+      "entry_price": 131.66,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2002",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-03-02",
+      "exit_date": "2022-03-08",
+      "entry_price": 32.09,
+      "scale": 1.0,
+      "net_return_pct": -3.61,
+      "win": 0
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-03-02",
+      "exit_date": "2022-03-04",
+      "entry_price": 107.87,
+      "scale": 1.0,
+      "net_return_pct": -3.02,
+      "win": 0
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-03-11",
+      "exit_date": "2022-03-15",
+      "entry_price": 109.84,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2344",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-03-18",
+      "exit_date": "2022-03-22",
+      "entry_price": 31.49,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-03-24",
+      "exit_date": "2022-04-01",
+      "entry_price": 154.83,
+      "scale": 1.0,
+      "net_return_pct": 8.78,
+      "win": 1
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-03-25",
+      "exit_date": "2022-03-29",
+      "entry_price": 44.03,
+      "scale": 1.0,
+      "net_return_pct": -5.08,
+      "win": 0
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-03-28",
+      "exit_date": "2022-03-29",
+      "entry_price": 51.0,
+      "scale": 1.0,
+      "net_return_pct": -3.7,
+      "win": 0
+    },
+    {
+      "stock_id": "2884",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-04-11",
+      "exit_date": "2022-04-14",
+      "entry_price": 26.21,
+      "scale": 1.0,
+      "net_return_pct": -3.79,
+      "win": 0
+    },
+    {
+      "stock_id": "1605",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2022-04-13",
+      "exit_date": "2022-04-27",
+      "entry_price": 26.94,
+      "scale": 1.0,
+      "net_return_pct": 17.55,
+      "win": 1
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-05-06",
+      "exit_date": "2022-05-17",
+      "entry_price": 275.07,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-05-25",
+      "exit_date": "2022-05-31",
+      "entry_price": 57.68,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2022-05-26",
+      "exit_date": "2022-06-02",
+      "entry_price": 128.15,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2317",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-06-01",
+      "exit_date": "2022-06-13",
+      "entry_price": 93.65,
+      "scale": 1.0,
+      "net_return_pct": -1.91,
+      "win": 0
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-06-02",
+      "exit_date": "2022-06-14",
+      "entry_price": 42.51,
+      "scale": 1.0,
+      "net_return_pct": -3.2,
+      "win": 0
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-06-10",
+      "exit_date": "2022-06-14",
+      "entry_price": 553.51,
+      "scale": 1.0,
+      "net_return_pct": -1.95,
+      "win": 0
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-06-10",
+      "exit_date": "2022-06-13",
+      "entry_price": 344.86,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-06-10",
+      "exit_date": "2022-06-14",
+      "entry_price": 151.21,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-06-14",
+      "exit_date": "2022-06-20",
+      "entry_price": 358.22,
+      "scale": 1.0,
+      "net_return_pct": 2.67,
+      "win": 1
+    },
+    {
+      "stock_id": "6715",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-06-24",
+      "exit_date": "2022-06-29",
+      "entry_price": 127.25,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-06-27",
+      "exit_date": "2022-06-29",
+      "entry_price": 46.57,
+      "scale": 1.0,
+      "net_return_pct": 0.28,
+      "win": 1
+    },
+    {
+      "stock_id": "1216",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-07-06",
+      "exit_date": "2022-07-08",
+      "entry_price": 57.2,
+      "scale": 1.0,
+      "net_return_pct": -2.67,
+      "win": 0
+    },
+    {
+      "stock_id": "2912",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-07-14",
+      "exit_date": "2022-07-28",
+      "entry_price": 236.78,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4958",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-07-25",
+      "exit_date": "2022-07-26",
+      "entry_price": 98.34,
+      "scale": 1.0,
+      "net_return_pct": -1.98,
+      "win": 0
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-08-02",
+      "exit_date": "2022-08-03",
+      "entry_price": 53.06,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-08-05",
+      "exit_date": "2022-09-16",
+      "entry_price": 65.91,
+      "scale": 1.0,
+      "net_return_pct": 9.39,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-08-05",
+      "exit_date": "2022-08-22",
+      "entry_price": 243.79,
+      "scale": 1.0,
+      "net_return_pct": 8.79,
+      "win": 1
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-08-09",
+      "exit_date": "2022-08-17",
+      "entry_price": 44.63,
+      "scale": 1.0,
+      "net_return_pct": -3.36,
+      "win": 0
+    },
+    {
+      "stock_id": "4979",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-08-12",
+      "exit_date": "2022-08-18",
+      "entry_price": 34.86,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1605",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-08-18",
+      "exit_date": "2022-08-22",
+      "entry_price": 34.21,
+      "scale": 1.0,
+      "net_return_pct": -3.87,
+      "win": 0
+    },
+    {
+      "stock_id": "4977",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-08-25",
+      "exit_date": "2022-09-01",
+      "entry_price": 95.71,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3665",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-08-30",
+      "exit_date": "2022-09-02",
+      "entry_price": 301.08,
+      "scale": 1.0,
+      "net_return_pct": -1.33,
+      "win": 0
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-08-31",
+      "exit_date": "2022-09-07",
+      "entry_price": 387.19,
+      "scale": 1.0,
+      "net_return_pct": 1.46,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-09-13",
+      "exit_date": "2022-09-14",
+      "entry_price": 571.58,
+      "scale": 1.0,
+      "net_return_pct": -4.08,
+      "win": 0
+    },
+    {
+      "stock_id": "6269",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-11-02",
+      "exit_date": "2022-12-07",
+      "entry_price": 87.53,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6456",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-11-04",
+      "exit_date": "2022-11-23",
+      "entry_price": 81.72,
+      "scale": 1.0,
+      "net_return_pct": 2.49,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2022-11-07",
+      "exit_date": "2022-11-10",
+      "entry_price": 86.91,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-11-09",
+      "exit_date": "2022-11-11",
+      "entry_price": 729.1,
+      "scale": 1.0,
+      "net_return_pct": -1.87,
+      "win": 0
+    },
+    {
+      "stock_id": "3264",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-11-14",
+      "exit_date": "2022-12-12",
+      "entry_price": 43.24,
+      "scale": 1.0,
+      "net_return_pct": 2.69,
+      "win": 1
+    },
+    {
+      "stock_id": "1605",
+      "strategy": "S3_起漲股",
+      "entry_date": "2022-11-15",
+      "exit_date": "2022-11-17",
+      "entry_price": 40.93,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-11-15",
+      "exit_date": "2022-11-22",
+      "entry_price": 520.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4979",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-11-30",
+      "exit_date": "2022-12-07",
+      "entry_price": 41.58,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-12-05",
+      "exit_date": "2022-12-07",
+      "entry_price": 121.34,
+      "scale": 1.0,
+      "net_return_pct": -3.68,
+      "win": 0
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S2_量增突破",
+      "entry_date": "2022-12-07",
+      "exit_date": "2022-12-12",
+      "entry_price": 34.94,
+      "scale": 1.0,
+      "net_return_pct": -3.59,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2022-12-08",
+      "exit_date": "2022-12-29",
+      "entry_price": 31.53,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S1_破底翻",
+      "entry_date": "2022-12-22",
+      "exit_date": "2023-01-09",
+      "entry_price": 143.35,
+      "scale": 1.0,
+      "net_return_pct": -5.87,
+      "win": 0
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-01-03",
+      "exit_date": "2023-01-05",
+      "entry_price": 180.87,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-01-04",
+      "exit_date": "2023-01-05",
+      "entry_price": 65.38,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-01-04",
+      "exit_date": "2023-01-06",
+      "entry_price": 38.02,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "5347",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-01-09",
+      "exit_date": "2023-01-12",
+      "entry_price": 78.25,
+      "scale": 1.0,
+      "net_return_pct": -3.6,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-01-09",
+      "exit_date": "2023-02-10",
+      "entry_price": 34.55,
+      "scale": 1.0,
+      "net_return_pct": 2.74,
+      "win": 1
+    },
+    {
+      "stock_id": "5871",
+      "strategy": "S3_起漲股",
+      "entry_date": "2023-01-10",
+      "exit_date": "2023-01-12",
+      "entry_price": 180.23,
+      "scale": 1.0,
+      "net_return_pct": -3.79,
+      "win": 0
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-01-31",
+      "exit_date": "2023-02-01",
+      "entry_price": 77.19,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "1605",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-01-31",
+      "exit_date": "2023-03-01",
+      "entry_price": 47.01,
+      "scale": 1.0,
+      "net_return_pct": 1.12,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S3_起漲股",
+      "entry_date": "2023-02-01",
+      "exit_date": "2023-02-06",
+      "entry_price": 141.43,
+      "scale": 1.0,
+      "net_return_pct": -3.8,
+      "win": 0
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-02-02",
+      "exit_date": "2023-02-14",
+      "entry_price": 132.06,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "5269",
+      "strategy": "S3_起漲股",
+      "entry_date": "2023-02-03",
+      "exit_date": "2023-02-06",
+      "entry_price": 887.81,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-02-06",
+      "exit_date": "2023-02-10",
+      "entry_price": 230.92,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-02-17",
+      "exit_date": "2023-02-22",
+      "entry_price": 42.82,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "1503",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-02-17",
+      "exit_date": "2023-02-22",
+      "entry_price": 71.67,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-02-20",
+      "exit_date": "2023-03-14",
+      "entry_price": 82.13,
+      "scale": 1.0,
+      "net_return_pct": 3.56,
+      "win": 1
+    },
+    {
+      "stock_id": "8436",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-02-20",
+      "exit_date": "2023-02-24",
+      "entry_price": 180.63,
+      "scale": 1.0,
+      "net_return_pct": 0.41,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-02",
+      "exit_date": "2023-03-03",
+      "entry_price": 1139.3,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-02",
+      "exit_date": "2023-03-09",
+      "entry_price": 50.56,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-03-02",
+      "exit_date": "2023-03-10",
+      "entry_price": 38.34,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2449",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-03-06",
+      "exit_date": "2023-03-10",
+      "entry_price": 38.72,
+      "scale": 1.0,
+      "net_return_pct": 2.32,
+      "win": 1
+    },
+    {
+      "stock_id": "3231",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-13",
+      "exit_date": "2023-06-02",
+      "entry_price": 29.84,
+      "scale": 1.0,
+      "net_return_pct": 33.14,
+      "win": 1
+    },
+    {
+      "stock_id": "1504",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-13",
+      "exit_date": "2023-03-14",
+      "entry_price": 30.56,
+      "scale": 1.0,
+      "net_return_pct": -2.85,
+      "win": 0
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-03-20",
+      "exit_date": "2023-03-23",
+      "entry_price": 84.81,
+      "scale": 1.0,
+      "net_return_pct": -1.58,
+      "win": 0
+    },
+    {
+      "stock_id": "6515",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-03-20",
+      "exit_date": "2023-04-07",
+      "entry_price": 593.37,
+      "scale": 1.0,
+      "net_return_pct": 8.98,
+      "win": 1
+    },
+    {
+      "stock_id": "6715",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-03-21",
+      "exit_date": "2023-03-27",
+      "entry_price": 143.71,
+      "scale": 1.0,
+      "net_return_pct": 3.07,
+      "win": 1
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-03-23",
+      "exit_date": "2023-03-27",
+      "entry_price": 41.7,
+      "scale": 1.0,
+      "net_return_pct": -3.58,
+      "win": 0
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-24",
+      "exit_date": "2023-03-28",
+      "entry_price": 134.52,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-28",
+      "exit_date": "2023-04-25",
+      "entry_price": 114.1,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-29",
+      "exit_date": "2023-03-30",
+      "entry_price": 203.12,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-03-30",
+      "exit_date": "2023-04-20",
+      "entry_price": 209.75,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-03-31",
+      "exit_date": "2023-04-06",
+      "entry_price": 89.06,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-04-06",
+      "exit_date": "2023-04-12",
+      "entry_price": 42.04,
+      "scale": 1.0,
+      "net_return_pct": -4.06,
+      "win": 0
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-04-07",
+      "exit_date": "2023-04-17",
+      "entry_price": 347.78,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-04-13",
+      "exit_date": "2023-04-14",
+      "entry_price": 30.19,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1503",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-04-14",
+      "exit_date": "2023-04-20",
+      "entry_price": 86.92,
+      "scale": 1.0,
+      "net_return_pct": 2.3,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-04-17",
+      "exit_date": "2023-04-21",
+      "entry_price": 31.58,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-04-28",
+      "exit_date": "2023-05-15",
+      "entry_price": 148.5,
+      "scale": 1.0,
+      "net_return_pct": 10.1,
+      "win": 1
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-05-11",
+      "exit_date": "2023-06-01",
+      "entry_price": 46.18,
+      "scale": 1.0,
+      "net_return_pct": 11.35,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-05-17",
+      "exit_date": "2023-06-26",
+      "entry_price": 129.25,
+      "scale": 1.0,
+      "net_return_pct": 24.3,
+      "win": 1
+    },
+    {
+      "stock_id": "2301",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-05-17",
+      "exit_date": "2023-06-26",
+      "entry_price": 69.93,
+      "scale": 1.0,
+      "net_return_pct": 16.44,
+      "win": 1
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-05-23",
+      "exit_date": "2023-05-26",
+      "entry_price": 94.51,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-05-30",
+      "exit_date": "2023-05-31",
+      "entry_price": 596.3,
+      "scale": 1.0,
+      "net_return_pct": -4.16,
+      "win": 0
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-05-31",
+      "exit_date": "2023-06-06",
+      "entry_price": 106.65,
+      "scale": 1.0,
+      "net_return_pct": -2.19,
+      "win": 0
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-06-06",
+      "exit_date": "2023-06-13",
+      "entry_price": 38.73,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-06-07",
+      "exit_date": "2023-06-16",
+      "entry_price": 108.56,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-06-12",
+      "exit_date": "2023-06-14",
+      "entry_price": 345.93,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2352",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-06-14",
+      "exit_date": "2023-06-19",
+      "entry_price": 47.34,
+      "scale": 1.0,
+      "net_return_pct": -1.73,
+      "win": 0
+    },
+    {
+      "stock_id": "2468",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-06-15",
+      "exit_date": "2023-06-27",
+      "entry_price": 30.03,
+      "scale": 1.0,
+      "net_return_pct": 14.98,
+      "win": 1
+    },
+    {
+      "stock_id": "2382",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-06-16",
+      "exit_date": "2023-06-20",
+      "entry_price": 130.7,
+      "scale": 1.0,
+      "net_return_pct": -3.39,
+      "win": 0
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-06-20",
+      "exit_date": "2023-06-28",
+      "entry_price": 117.52,
+      "scale": 1.0,
+      "net_return_pct": 1.84,
+      "win": 1
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-07-05",
+      "exit_date": "2023-08-01",
+      "entry_price": 93.62,
+      "scale": 1.0,
+      "net_return_pct": 17.0,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-07-13",
+      "exit_date": "2023-07-14",
+      "entry_price": 370.41,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-07-13",
+      "exit_date": "2023-07-18",
+      "entry_price": 68.23,
+      "scale": 1.0,
+      "net_return_pct": -3.15,
+      "win": 0
+    },
+    {
+      "stock_id": "2382",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-07-26",
+      "exit_date": "2023-07-28",
+      "entry_price": 222.27,
+      "scale": 1.0,
+      "net_return_pct": 1.44,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-07-28",
+      "exit_date": "2023-08-01",
+      "entry_price": 199.8,
+      "scale": 1.0,
+      "net_return_pct": 1.24,
+      "win": 1
+    },
+    {
+      "stock_id": "6531",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-07-28",
+      "exit_date": "2023-08-02",
+      "entry_price": 337.44,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-08-16",
+      "exit_date": "2023-08-18",
+      "entry_price": 321.52,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3715",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-08-16",
+      "exit_date": "2023-09-12",
+      "entry_price": 32.21,
+      "scale": 1.0,
+      "net_return_pct": 27.08,
+      "win": 1
+    },
+    {
+      "stock_id": "2449",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-08-23",
+      "exit_date": "2023-08-28",
+      "entry_price": 63.13,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-08-31",
+      "exit_date": "2023-09-04",
+      "entry_price": 92.42,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-09-04",
+      "exit_date": "2023-09-11",
+      "entry_price": 139.84,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-09-07",
+      "exit_date": "2023-09-12",
+      "entry_price": 110.14,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-09-08",
+      "exit_date": "2023-09-11",
+      "entry_price": 206.95,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-09-14",
+      "exit_date": "2023-09-18",
+      "entry_price": 183.32,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2345",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-09-15",
+      "exit_date": "2023-09-20",
+      "entry_price": 463.34,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3450",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-09-15",
+      "exit_date": "2023-09-19",
+      "entry_price": 51.13,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-09-21",
+      "exit_date": "2023-09-22",
+      "entry_price": 89.91,
+      "scale": 1.0,
+      "net_return_pct": -3.19,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-09-26",
+      "exit_date": "2023-10-03",
+      "entry_price": 92.25,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-10-13",
+      "exit_date": "2023-10-16",
+      "entry_price": 51.2,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-10-16",
+      "exit_date": "2023-10-17",
+      "entry_price": 51.5,
+      "scale": 1.0,
+      "net_return_pct": -3.5,
+      "win": 0
+    },
+    {
+      "stock_id": "2492",
+      "strategy": "S2_量增突破",
+      "entry_date": "2023-11-02",
+      "exit_date": "2023-11-14",
+      "entry_price": 106.89,
+      "scale": 1.0,
+      "net_return_pct": 3.35,
+      "win": 1
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-11-08",
+      "exit_date": "2023-11-09",
+      "entry_price": 134.68,
+      "scale": 1.0,
+      "net_return_pct": -4.02,
+      "win": 0
+    },
+    {
+      "stock_id": "2449",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-11-14",
+      "exit_date": "2023-11-15",
+      "entry_price": 78.04,
+      "scale": 1.0,
+      "net_return_pct": -4.16,
+      "win": 0
+    },
+    {
+      "stock_id": "6805",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-11-14",
+      "exit_date": "2023-11-21",
+      "entry_price": 366.33,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-11-23",
+      "exit_date": "2023-12-07",
+      "entry_price": 60.46,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2455",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2023-11-24",
+      "exit_date": "2023-11-27",
+      "entry_price": 160.84,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-11-30",
+      "exit_date": "2023-12-05",
+      "entry_price": 366.35,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-11-30",
+      "exit_date": "2023-12-08",
+      "entry_price": 59.8,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-11-30",
+      "exit_date": "2023-12-04",
+      "entry_price": 240.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-07",
+      "exit_date": "2023-12-11",
+      "entry_price": 249.21,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6239",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-13",
+      "exit_date": "2023-12-19",
+      "entry_price": 117.13,
+      "scale": 1.0,
+      "net_return_pct": 8.74,
+      "win": 1
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S1_破底翻",
+      "entry_date": "2023-12-14",
+      "exit_date": "2023-12-15",
+      "entry_price": 70.31,
+      "scale": 1.0,
+      "net_return_pct": -3.1,
+      "win": 0
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-20",
+      "exit_date": "2023-12-25",
+      "entry_price": 113.18,
+      "scale": 1.0,
+      "net_return_pct": -3.7,
+      "win": 0
+    },
+    {
+      "stock_id": "2353",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-21",
+      "exit_date": "2023-12-22",
+      "entry_price": 39.7,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "2357",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-22",
+      "exit_date": "2024-01-03",
+      "entry_price": 391.51,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2353",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2023-12-22",
+      "exit_date": "2024-01-02",
+      "entry_price": 40.09,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6805",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-01-10",
+      "exit_date": "2024-01-19",
+      "entry_price": 427.47,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-01-12",
+      "exit_date": "2024-01-15",
+      "entry_price": 406.11,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "2356",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-01-23",
+      "exit_date": "2024-01-26",
+      "entry_price": 51.47,
+      "scale": 1.0,
+      "net_return_pct": -2.99,
+      "win": 0
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-01",
+      "exit_date": "2024-02-02",
+      "entry_price": 37.78,
+      "scale": 1.0,
+      "net_return_pct": -2.49,
+      "win": 0
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-02-05",
+      "exit_date": "2024-02-19",
+      "entry_price": 304.98,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3376",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-05",
+      "exit_date": "2024-02-16",
+      "entry_price": 165.68,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "6805",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-15",
+      "exit_date": "2024-02-19",
+      "entry_price": 702.49,
+      "scale": 1.0,
+      "net_return_pct": -5.41,
+      "win": 0
+    },
+    {
+      "stock_id": "3450",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-02-16",
+      "exit_date": "2024-02-27",
+      "entry_price": 65.31,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-16",
+      "exit_date": "2024-02-19",
+      "entry_price": 839.39,
+      "scale": 1.0,
+      "net_return_pct": -3.93,
+      "win": 0
+    },
+    {
+      "stock_id": "1503",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-02-19",
+      "exit_date": "2024-03-08",
+      "entry_price": 131.39,
+      "scale": 1.0,
+      "net_return_pct": 14.48,
+      "win": 1
+    },
+    {
+      "stock_id": "2467",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-19",
+      "exit_date": "2024-02-21",
+      "entry_price": 103.57,
+      "scale": 1.0,
+      "net_return_pct": 2.73,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-02-20",
+      "exit_date": "2024-03-08",
+      "entry_price": 493.88,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-21",
+      "exit_date": "2024-02-22",
+      "entry_price": 89.4,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-21",
+      "exit_date": "2024-02-26",
+      "entry_price": 121.82,
+      "scale": 1.0,
+      "net_return_pct": 13.93,
+      "win": 1
+    },
+    {
+      "stock_id": "2454",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-29",
+      "exit_date": "2024-03-01",
+      "entry_price": 1024.92,
+      "scale": 1.0,
+      "net_return_pct": -2.27,
+      "win": 0
+    },
+    {
+      "stock_id": "2379",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-29",
+      "exit_date": "2024-03-14",
+      "entry_price": 506.47,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1513",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-02-29",
+      "exit_date": "2024-03-08",
+      "entry_price": 144.97,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3324",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-03-05",
+      "exit_date": "2024-03-07",
+      "entry_price": 553.76,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-03-08",
+      "exit_date": "2024-03-11",
+      "entry_price": 324.45,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6176",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-03-13",
+      "exit_date": "2024-03-15",
+      "entry_price": 200.03,
+      "scale": 1.0,
+      "net_return_pct": -4.19,
+      "win": 0
+    },
+    {
+      "stock_id": "1503",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-03-21",
+      "exit_date": "2024-03-27",
+      "entry_price": 232.06,
+      "scale": 1.0,
+      "net_return_pct": 14.82,
+      "win": 1
+    },
+    {
+      "stock_id": "3706",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-03-21",
+      "exit_date": "2024-03-22",
+      "entry_price": 42.49,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2382",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-02",
+      "exit_date": "2024-04-12",
+      "entry_price": 254.72,
+      "scale": 1.0,
+      "net_return_pct": -3.11,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-02",
+      "exit_date": "2024-04-15",
+      "entry_price": 232.67,
+      "scale": 1.0,
+      "net_return_pct": 16.28,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-03",
+      "exit_date": "2024-04-08",
+      "entry_price": 112.65,
+      "scale": 1.0,
+      "net_return_pct": -3.14,
+      "win": 0
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-08",
+      "exit_date": "2024-04-09",
+      "entry_price": 70.65,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-09",
+      "exit_date": "2024-04-10",
+      "entry_price": 73.89,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "3030",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-04-15",
+      "exit_date": "2024-04-16",
+      "entry_price": 90.01,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3030",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-04-17",
+      "exit_date": "2024-04-18",
+      "entry_price": 89.92,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "6176",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2024-04-26",
+      "exit_date": "2024-05-13",
+      "entry_price": 217.91,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2317",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2024-05-07",
+      "exit_date": "2024-05-20",
+      "entry_price": 155.32,
+      "scale": 1.0,
+      "net_return_pct": -2.06,
+      "win": 0
+    },
+    {
+      "stock_id": "2891",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-07",
+      "exit_date": "2024-05-24",
+      "entry_price": 31.56,
+      "scale": 1.0,
+      "net_return_pct": 2.76,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-07",
+      "exit_date": "2024-05-08",
+      "entry_price": 166.96,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-08",
+      "exit_date": "2024-05-09",
+      "entry_price": 107.21,
+      "scale": 1.0,
+      "net_return_pct": -5.06,
+      "win": 0
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-05-09",
+      "exit_date": "2024-05-10",
+      "entry_price": 205.0,
+      "scale": 1.0,
+      "net_return_pct": 0.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-09",
+      "exit_date": "2024-05-10",
+      "entry_price": 83.2,
+      "scale": 1.0,
+      "net_return_pct": -3.37,
+      "win": 0
+    },
+    {
+      "stock_id": "2609",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-15",
+      "exit_date": "2024-05-17",
+      "entry_price": 59.52,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2615",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-15",
+      "exit_date": "2024-05-31",
+      "entry_price": 63.14,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2451",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-21",
+      "exit_date": "2024-05-23",
+      "entry_price": 97.66,
+      "scale": 1.0,
+      "net_return_pct": -2.66,
+      "win": 0
+    },
+    {
+      "stock_id": "3450",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-21",
+      "exit_date": "2024-05-23",
+      "entry_price": 78.66,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2024-05-24",
+      "exit_date": "2024-05-28",
+      "entry_price": 853.0,
+      "scale": 1.0,
+      "net_return_pct": -2.59,
+      "win": 0
+    },
+    {
+      "stock_id": "3533",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-24",
+      "exit_date": "2024-05-27",
+      "entry_price": 1571.84,
+      "scale": 1.0,
+      "net_return_pct": -2.27,
+      "win": 0
+    },
+    {
+      "stock_id": "2464",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-24",
+      "exit_date": "2024-05-30",
+      "entry_price": 57.79,
+      "scale": 1.0,
+      "net_return_pct": 9.36,
+      "win": 1
+    },
+    {
+      "stock_id": "3030",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-05-24",
+      "exit_date": "2024-05-30",
+      "entry_price": 152.94,
+      "scale": 1.0,
+      "net_return_pct": 8.59,
+      "win": 1
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-05-27",
+      "exit_date": "2024-05-28",
+      "entry_price": 491.3,
+      "scale": 1.0,
+      "net_return_pct": 1.29,
+      "win": 1
+    },
+    {
+      "stock_id": "4938",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-06-05",
+      "exit_date": "2024-06-26",
+      "entry_price": 97.24,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-06-07",
+      "exit_date": "2024-06-12",
+      "entry_price": 223.26,
+      "scale": 1.0,
+      "net_return_pct": 8.56,
+      "win": 1
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-06-13",
+      "exit_date": "2024-07-09",
+      "entry_price": 69.53,
+      "scale": 1.0,
+      "net_return_pct": 22.27,
+      "win": 1
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-06-14",
+      "exit_date": "2024-06-17",
+      "entry_price": 154.8,
+      "scale": 1.0,
+      "net_return_pct": -1.99,
+      "win": 0
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-06-18",
+      "exit_date": "2024-06-25",
+      "entry_price": 660.77,
+      "scale": 1.0,
+      "net_return_pct": -2.31,
+      "win": 0
+    },
+    {
+      "stock_id": "2382",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-06-20",
+      "exit_date": "2024-06-24",
+      "entry_price": 292.88,
+      "scale": 1.0,
+      "net_return_pct": -4.29,
+      "win": 0
+    },
+    {
+      "stock_id": "4526",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-06-21",
+      "exit_date": "2024-06-25",
+      "entry_price": 29.64,
+      "scale": 1.0,
+      "net_return_pct": 0.07,
+      "win": 1
+    },
+    {
+      "stock_id": "4526",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-06-25",
+      "exit_date": "2024-06-27",
+      "entry_price": 29.4,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-07-01",
+      "exit_date": "2024-07-04",
+      "entry_price": 458.87,
+      "scale": 1.0,
+      "net_return_pct": -4.24,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-07-04",
+      "exit_date": "2024-07-09",
+      "entry_price": 73.88,
+      "scale": 1.0,
+      "net_return_pct": -3.64,
+      "win": 0
+    },
+    {
+      "stock_id": "2467",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-07-05",
+      "exit_date": "2024-07-08",
+      "entry_price": 200.58,
+      "scale": 1.0,
+      "net_return_pct": 0.69,
+      "win": 1
+    },
+    {
+      "stock_id": "2464",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-07-09",
+      "exit_date": "2024-07-12",
+      "entry_price": 86.16,
+      "scale": 1.0,
+      "net_return_pct": 1.52,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-07-15",
+      "exit_date": "2024-07-16",
+      "entry_price": 136.42,
+      "scale": 1.0,
+      "net_return_pct": -5.03,
+      "win": 0
+    },
+    {
+      "stock_id": "3008",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-08-23",
+      "exit_date": "2024-09-03",
+      "entry_price": 2810.34,
+      "scale": 1.0,
+      "net_return_pct": 2.54,
+      "win": 1
+    },
+    {
+      "stock_id": "6805",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-08-27",
+      "exit_date": "2024-08-29",
+      "entry_price": 802.62,
+      "scale": 1.0,
+      "net_return_pct": -2.97,
+      "win": 0
+    },
+    {
+      "stock_id": "8039",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-08-27",
+      "exit_date": "2024-08-30",
+      "entry_price": 63.25,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3680",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-08-28",
+      "exit_date": "2024-08-30",
+      "entry_price": 532.27,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3450",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-09-02",
+      "exit_date": "2024-09-04",
+      "entry_price": 175.76,
+      "scale": 1.0,
+      "net_return_pct": -11.65,
+      "win": 0
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-09-19",
+      "exit_date": "2024-09-27",
+      "entry_price": 178.53,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2615",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-09-26",
+      "exit_date": "2024-09-30",
+      "entry_price": 93.65,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-10-14",
+      "exit_date": "2024-10-15",
+      "entry_price": 246.0,
+      "scale": 1.0,
+      "net_return_pct": -2.1,
+      "win": 0
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-10-16",
+      "exit_date": "2024-10-17",
+      "entry_price": 444.44,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-11-05",
+      "exit_date": "2024-11-27",
+      "entry_price": 170.8,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2376",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-11-06",
+      "exit_date": "2024-11-15",
+      "entry_price": 277.1,
+      "scale": 1.0,
+      "net_return_pct": -4.91,
+      "win": 0
+    },
+    {
+      "stock_id": "3706",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-11-12",
+      "exit_date": "2024-12-10",
+      "entry_price": 47.43,
+      "scale": 1.0,
+      "net_return_pct": 18.0,
+      "win": 1
+    },
+    {
+      "stock_id": "3665",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-11-14",
+      "exit_date": "2024-11-15",
+      "entry_price": 558.34,
+      "scale": 1.0,
+      "net_return_pct": -3.46,
+      "win": 0
+    },
+    {
+      "stock_id": "2609",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-11-21",
+      "exit_date": "2024-11-22",
+      "entry_price": 67.21,
+      "scale": 1.0,
+      "net_return_pct": -2.4,
+      "win": 0
+    },
+    {
+      "stock_id": "1504",
+      "strategy": "S1_破底翻",
+      "entry_date": "2024-11-28",
+      "exit_date": "2024-12-03",
+      "entry_price": 49.37,
+      "scale": 1.0,
+      "net_return_pct": -1.53,
+      "win": 0
+    },
+    {
+      "stock_id": "2891",
+      "strategy": "S3_起漲股",
+      "entry_date": "2024-12-11",
+      "exit_date": "2024-12-20",
+      "entry_price": 35.74,
+      "scale": 1.0,
+      "net_return_pct": -1.9,
+      "win": 0
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S2_量增突破",
+      "entry_date": "2024-12-13",
+      "exit_date": "2024-12-16",
+      "entry_price": 238.71,
+      "scale": 1.0,
+      "net_return_pct": -4.72,
+      "win": 0
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2024-12-18",
+      "exit_date": "2024-12-19",
+      "entry_price": 896.21,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2024-12-18",
+      "exit_date": "2024-12-19",
+      "entry_price": 272.51,
+      "scale": 1.0,
+      "net_return_pct": 0.69,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-12-23",
+      "exit_date": "2024-12-26",
+      "entry_price": 288.28,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2049",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2024-12-26",
+      "exit_date": "2024-12-27",
+      "entry_price": 316.4,
+      "scale": 1.0,
+      "net_return_pct": -1.7,
+      "win": 0
+    },
+    {
+      "stock_id": "2618",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2025-01-06",
+      "exit_date": "2025-01-09",
+      "entry_price": 42.37,
+      "scale": 1.0,
+      "net_return_pct": -3.68,
+      "win": 0
+    },
+    {
+      "stock_id": "3363",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2025-01-06",
+      "exit_date": "2025-01-13",
+      "entry_price": 256.77,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-01-08",
+      "exit_date": "2025-01-09",
+      "entry_price": 967.82,
+      "scale": 1.0,
+      "net_return_pct": -3.18,
+      "win": 0
+    },
+    {
+      "stock_id": "6446",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-01-08",
+      "exit_date": "2025-01-13",
+      "entry_price": 586.24,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-01-20",
+      "exit_date": "2025-02-03",
+      "entry_price": 475.04,
+      "scale": 1.0,
+      "net_return_pct": -4.51,
+      "win": 0
+    },
+    {
+      "stock_id": "2357",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2025-02-04",
+      "exit_date": "2025-03-03",
+      "entry_price": 580.43,
+      "scale": 1.0,
+      "net_return_pct": 3.23,
+      "win": 1
+    },
+    {
+      "stock_id": "2468",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-02-07",
+      "exit_date": "2025-02-18",
+      "entry_price": 29.33,
+      "scale": 1.0,
+      "net_return_pct": 14.77,
+      "win": 1
+    },
+    {
+      "stock_id": "5269",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-02-10",
+      "exit_date": "2025-02-13",
+      "entry_price": 2133.06,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3090",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-02-10",
+      "exit_date": "2025-02-13",
+      "entry_price": 67.36,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2059",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-02-14",
+      "exit_date": "2025-02-24",
+      "entry_price": 1645.9,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-02-18",
+      "exit_date": "2025-02-21",
+      "entry_price": 1406.92,
+      "scale": 1.0,
+      "net_return_pct": -2.63,
+      "win": 0
+    },
+    {
+      "stock_id": "8028",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-02-19",
+      "exit_date": "2025-02-25",
+      "entry_price": 158.65,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8069",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-03-07",
+      "exit_date": "2025-03-10",
+      "entry_price": 288.2,
+      "scale": 1.0,
+      "net_return_pct": -3.22,
+      "win": 0
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2025-03-21",
+      "exit_date": "2025-03-24",
+      "entry_price": 143.88,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2468",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-03-27",
+      "exit_date": "2025-03-28",
+      "entry_price": 60.19,
+      "scale": 1.0,
+      "net_return_pct": -3.23,
+      "win": 0
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-04-29",
+      "exit_date": "2025-05-05",
+      "entry_price": 107.25,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "3090",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-05-09",
+      "exit_date": "2025-06-20",
+      "entry_price": 66.33,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-05-12",
+      "exit_date": "2025-05-16",
+      "entry_price": 288.41,
+      "scale": 1.0,
+      "net_return_pct": -1.39,
+      "win": 0
+    },
+    {
+      "stock_id": "2603",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-05-14",
+      "exit_date": "2025-05-29",
+      "entry_price": 189.38,
+      "scale": 1.0,
+      "net_return_pct": 3.88,
+      "win": 1
+    },
+    {
+      "stock_id": "2609",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-05-14",
+      "exit_date": "2025-05-27",
+      "entry_price": 67.73,
+      "scale": 1.0,
+      "net_return_pct": 4.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2615",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-05-14",
+      "exit_date": "2025-05-26",
+      "entry_price": 86.67,
+      "scale": 1.0,
+      "net_return_pct": 15.9,
+      "win": 1
+    },
+    {
+      "stock_id": "2886",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-05-16",
+      "exit_date": "2025-05-22",
+      "entry_price": 37.78,
+      "scale": 1.0,
+      "net_return_pct": -2.31,
+      "win": 0
+    },
+    {
+      "stock_id": "2303",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-05-22",
+      "exit_date": "2025-05-23",
+      "entry_price": 45.81,
+      "scale": 1.0,
+      "net_return_pct": -3.61,
+      "win": 0
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-06-02",
+      "exit_date": "2025-06-24",
+      "entry_price": 45.4,
+      "scale": 1.0,
+      "net_return_pct": 15.71,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-06-12",
+      "exit_date": "2025-06-16",
+      "entry_price": 153.15,
+      "scale": 1.0,
+      "net_return_pct": -4.42,
+      "win": 0
+    },
+    {
+      "stock_id": "3665",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-06-16",
+      "exit_date": "2025-06-19",
+      "entry_price": 729.29,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2357",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-17",
+      "exit_date": "2025-06-20",
+      "entry_price": 617.15,
+      "scale": 1.0,
+      "net_return_pct": -1.61,
+      "win": 0
+    },
+    {
+      "stock_id": "3653",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-06-17",
+      "exit_date": "2025-06-20",
+      "entry_price": 1490.49,
+      "scale": 1.0,
+      "net_return_pct": -3.35,
+      "win": 0
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-19",
+      "exit_date": "2025-06-23",
+      "entry_price": 452.66,
+      "scale": 1.0,
+      "net_return_pct": 1.82,
+      "win": 1
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-06-23",
+      "exit_date": "2025-06-27",
+      "entry_price": 278.16,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-23",
+      "exit_date": "2025-07-29",
+      "entry_price": 462.03,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-24",
+      "exit_date": "2025-06-26",
+      "entry_price": 578.3,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8021",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-26",
+      "exit_date": "2025-07-17",
+      "entry_price": 40.5,
+      "scale": 1.0,
+      "net_return_pct": 15.55,
+      "win": 1
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-06-30",
+      "exit_date": "2025-07-02",
+      "entry_price": 430.16,
+      "scale": 1.0,
+      "net_return_pct": 0.52,
+      "win": 1
+    },
+    {
+      "stock_id": "2301",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-07-10",
+      "exit_date": "2025-07-14",
+      "entry_price": 111.71,
+      "scale": 1.0,
+      "net_return_pct": -1.45,
+      "win": 0
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-07-11",
+      "exit_date": "2025-07-22",
+      "entry_price": 140.13,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3167",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-07-14",
+      "exit_date": "2025-07-17",
+      "entry_price": 151.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3661",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-07-17",
+      "exit_date": "2025-07-22",
+      "entry_price": 3598.47,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-07-17",
+      "exit_date": "2025-07-22",
+      "entry_price": 85.91,
+      "scale": 1.0,
+      "net_return_pct": 2.57,
+      "win": 1
+    },
+    {
+      "stock_id": "3706",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-07-21",
+      "exit_date": "2025-09-02",
+      "entry_price": 57.47,
+      "scale": 1.0,
+      "net_return_pct": 17.17,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-07-22",
+      "exit_date": "2025-07-23",
+      "entry_price": 547.92,
+      "scale": 1.0,
+      "net_return_pct": 2.18,
+      "win": 1
+    },
+    {
+      "stock_id": "1519",
+      "strategy": "S3_起漲股",
+      "entry_date": "2025-07-24",
+      "exit_date": "2025-08-14",
+      "entry_price": 529.73,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3044",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-07-24",
+      "exit_date": "2025-07-25",
+      "entry_price": 265.96,
+      "scale": 1.0,
+      "net_return_pct": -1.93,
+      "win": 0
+    },
+    {
+      "stock_id": "7769",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-07-24",
+      "exit_date": "2025-07-25",
+      "entry_price": 1584.65,
+      "scale": 1.0,
+      "net_return_pct": -4.44,
+      "win": 0
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-07-28",
+      "exit_date": "2025-07-29",
+      "entry_price": 98.97,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-07-28",
+      "exit_date": "2025-07-29",
+      "entry_price": 598.64,
+      "scale": 1.0,
+      "net_return_pct": -1.71,
+      "win": 0
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-08-05",
+      "exit_date": "2025-08-20",
+      "entry_price": 491.82,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-08-06",
+      "exit_date": "2025-08-14",
+      "entry_price": 977.56,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8021",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-08-06",
+      "exit_date": "2025-08-19",
+      "entry_price": 67.93,
+      "scale": 1.0,
+      "net_return_pct": 18.2,
+      "win": 1
+    },
+    {
+      "stock_id": "6669",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-08-14",
+      "exit_date": "2025-08-19",
+      "entry_price": 1107.84,
+      "scale": 1.0,
+      "net_return_pct": -3.52,
+      "win": 0
+    },
+    {
+      "stock_id": "2404",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-08-14",
+      "exit_date": "2025-08-20",
+      "entry_price": 1034.94,
+      "scale": 1.0,
+      "net_return_pct": -4.74,
+      "win": 0
+    },
+    {
+      "stock_id": "8086",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-08-26",
+      "exit_date": "2025-09-01",
+      "entry_price": 111.06,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "6515",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-08-28",
+      "exit_date": "2025-09-12",
+      "entry_price": 1240.82,
+      "scale": 1.0,
+      "net_return_pct": 16.42,
+      "win": 1
+    },
+    {
+      "stock_id": "2308",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-09-12",
+      "exit_date": "2025-09-26",
+      "entry_price": 832.15,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-09-15",
+      "exit_date": "2025-09-25",
+      "entry_price": 105.81,
+      "scale": 1.0,
+      "net_return_pct": 9.22,
+      "win": 1
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-09-17",
+      "exit_date": "2025-09-18",
+      "entry_price": 55.44,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3016",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-09-18",
+      "exit_date": "2025-09-19",
+      "entry_price": 59.54,
+      "scale": 1.0,
+      "net_return_pct": -3.71,
+      "win": 0
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-09-22",
+      "exit_date": "2025-09-24",
+      "entry_price": 221.2,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-09-22",
+      "exit_date": "2025-09-23",
+      "entry_price": 79.28,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2344",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-09-22",
+      "exit_date": "2025-09-24",
+      "entry_price": 33.11,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-15",
+      "exit_date": "2025-10-16",
+      "entry_price": 118.04,
+      "scale": 1.0,
+      "net_return_pct": 1.62,
+      "win": 1
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-16",
+      "exit_date": "2025-10-29",
+      "entry_price": 121.57,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3006",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-10-17",
+      "exit_date": "2025-10-20",
+      "entry_price": 86.29,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-17",
+      "exit_date": "2025-10-20",
+      "entry_price": 547.04,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2327",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-23",
+      "exit_date": "2025-11-04",
+      "entry_price": 206.64,
+      "scale": 1.0,
+      "net_return_pct": 14.01,
+      "win": 1
+    },
+    {
+      "stock_id": "6805",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-28",
+      "exit_date": "2025-11-05",
+      "entry_price": 1409.39,
+      "scale": 1.0,
+      "net_return_pct": -0.89,
+      "win": 0
+    },
+    {
+      "stock_id": "8210",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-28",
+      "exit_date": "2025-10-30",
+      "entry_price": 820.72,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S2_量增突破",
+      "entry_date": "2025-10-29",
+      "exit_date": "2025-10-31",
+      "entry_price": 971.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2408",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-30",
+      "exit_date": "2025-10-31",
+      "entry_price": 134.47,
+      "scale": 1.0,
+      "net_return_pct": -4.46,
+      "win": 0
+    },
+    {
+      "stock_id": "7769",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-30",
+      "exit_date": "2025-11-04",
+      "entry_price": 2386.87,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-10-31",
+      "exit_date": "2025-11-04",
+      "entry_price": 799.65,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "2449",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-11-03",
+      "exit_date": "2025-11-05",
+      "entry_price": 212.21,
+      "scale": 1.0,
+      "net_return_pct": -8.49,
+      "win": 0
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-11-11",
+      "exit_date": "2025-11-12",
+      "entry_price": 39.02,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6155",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-11-13",
+      "exit_date": "2025-11-18",
+      "entry_price": 31.3,
+      "scale": 1.0,
+      "net_return_pct": 13.54,
+      "win": 1
+    },
+    {
+      "stock_id": "1326",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-11-13",
+      "exit_date": "2025-11-18",
+      "entry_price": 32.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1301",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-11-13",
+      "exit_date": "2025-11-14",
+      "entry_price": 41.13,
+      "scale": 1.0,
+      "net_return_pct": 1.78,
+      "win": 1
+    },
+    {
+      "stock_id": "8039",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-11-28",
+      "exit_date": "2025-12-03",
+      "entry_price": 72.16,
+      "scale": 1.0,
+      "net_return_pct": 9.14,
+      "win": 1
+    },
+    {
+      "stock_id": "2344",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-12-08",
+      "exit_date": "2025-12-11",
+      "entry_price": 62.21,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-12-10",
+      "exit_date": "2025-12-15",
+      "entry_price": 227.72,
+      "scale": 1.0,
+      "net_return_pct": -4.17,
+      "win": 0
+    },
+    {
+      "stock_id": "6139",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-12-16",
+      "exit_date": "2025-12-18",
+      "entry_price": 574.1,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "8996",
+      "strategy": "S1_破底翻",
+      "entry_date": "2025-12-23",
+      "exit_date": "2026-01-05",
+      "entry_price": 554.66,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8299",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2025-12-30",
+      "exit_date": "2026-01-09",
+      "entry_price": 1280.31,
+      "scale": 1.0,
+      "net_return_pct": 14.01,
+      "win": 1
+    },
+    {
+      "stock_id": "2449",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-02",
+      "exit_date": "2026-01-09",
+      "entry_price": 241.23,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-02",
+      "exit_date": "2026-01-06",
+      "entry_price": 184.6,
+      "scale": 1.0,
+      "net_return_pct": 0.69,
+      "win": 1
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-01-07",
+      "exit_date": "2026-01-08",
+      "entry_price": 102.79,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2337",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-08",
+      "exit_date": "2026-01-09",
+      "entry_price": 57.6,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2344",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-08",
+      "exit_date": "2026-01-09",
+      "entry_price": 104.03,
+      "scale": 1.0,
+      "net_return_pct": -3.4,
+      "win": 0
+    },
+    {
+      "stock_id": "2360",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-12",
+      "exit_date": "2026-01-19",
+      "entry_price": 925.96,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8150",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-14",
+      "exit_date": "2026-01-21",
+      "entry_price": 58.83,
+      "scale": 1.0,
+      "net_return_pct": 10.26,
+      "win": 1
+    },
+    {
+      "stock_id": "3711",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-15",
+      "exit_date": "2026-01-30",
+      "entry_price": 292.71,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2313",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-15",
+      "exit_date": "2026-02-05",
+      "entry_price": 132.58,
+      "scale": 1.0,
+      "net_return_pct": 17.1,
+      "win": 1
+    },
+    {
+      "stock_id": "6239",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-15",
+      "exit_date": "2026-01-20",
+      "entry_price": 246.64,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2327",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-19",
+      "exit_date": "2026-01-26",
+      "entry_price": 283.82,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-21",
+      "exit_date": "2026-01-26",
+      "entry_price": 312.8,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "8046",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-23",
+      "exit_date": "2026-01-29",
+      "entry_price": 370.83,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-01-28",
+      "exit_date": "2026-01-29",
+      "entry_price": 246.29,
+      "scale": 1.0,
+      "net_return_pct": -5.49,
+      "win": 0
+    },
+    {
+      "stock_id": "4967",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-01-30",
+      "exit_date": "2026-02-02",
+      "entry_price": 243.38,
+      "scale": 1.0,
+      "net_return_pct": -4.27,
+      "win": 0
+    },
+    {
+      "stock_id": "6442",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-02-04",
+      "exit_date": "2026-02-05",
+      "entry_price": 1819.78,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3017",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-02-26",
+      "exit_date": "2026-03-04",
+      "entry_price": 1675.1,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3105",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-02-26",
+      "exit_date": "2026-03-03",
+      "entry_price": 330.6,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3715",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-02-26",
+      "exit_date": "2026-03-04",
+      "entry_price": 152.04,
+      "scale": 1.0,
+      "net_return_pct": -0.56,
+      "win": 0
+    },
+    {
+      "stock_id": "3036",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-03-10",
+      "exit_date": "2026-03-23",
+      "entry_price": 213.56,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2426",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-03-18",
+      "exit_date": "2026-03-19",
+      "entry_price": 37.37,
+      "scale": 1.0,
+      "net_return_pct": -3.32,
+      "win": 0
+    },
+    {
+      "stock_id": "4960",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-03-18",
+      "exit_date": "2026-03-20",
+      "entry_price": 26.38,
+      "scale": 1.0,
+      "net_return_pct": -3.92,
+      "win": 0
+    },
+    {
+      "stock_id": "3026",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-03-19",
+      "exit_date": "2026-03-20",
+      "entry_price": 117.24,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6187",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-03-24",
+      "exit_date": "2026-03-27",
+      "entry_price": 824.02,
+      "scale": 1.0,
+      "net_return_pct": 9.0,
+      "win": 1
+    },
+    {
+      "stock_id": "3167",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-03-30",
+      "exit_date": "2026-03-31",
+      "entry_price": 372.81,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6271",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-04-09",
+      "exit_date": "2026-04-23",
+      "entry_price": 167.88,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3167",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-10",
+      "exit_date": "2026-04-14",
+      "entry_price": 578.93,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "3163",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-10",
+      "exit_date": "2026-04-13",
+      "entry_price": 1047.04,
+      "scale": 1.0,
+      "net_return_pct": -4.17,
+      "win": 0
+    },
+    {
+      "stock_id": "6285",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-13",
+      "exit_date": "2026-04-14",
+      "entry_price": 223.91,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3450",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-04-13",
+      "exit_date": "2026-04-23",
+      "entry_price": 308.81,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "1301",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-04-14",
+      "exit_date": "2026-04-15",
+      "entry_price": 50.92,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3532",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-16",
+      "exit_date": "2026-04-17",
+      "entry_price": 193.08,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "2383",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-17",
+      "exit_date": "2026-04-20",
+      "entry_price": 3817.57,
+      "scale": 1.0,
+      "net_return_pct": -3.03,
+      "win": 0
+    },
+    {
+      "stock_id": "4919",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-04-22",
+      "exit_date": "2026-04-23",
+      "entry_price": 148.44,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2486",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-04-30",
+      "exit_date": "2026-05-06",
+      "entry_price": 258.3,
+      "scale": 1.0,
+      "net_return_pct": 10.33,
+      "win": 1
+    },
+    {
+      "stock_id": "3026",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-05-12",
+      "exit_date": "2026-05-13",
+      "entry_price": 327.38,
+      "scale": 1.0,
+      "net_return_pct": -4.68,
+      "win": 0
+    },
+    {
+      "stock_id": "7769",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-05-14",
+      "exit_date": "2026-05-15",
+      "entry_price": 7368.6,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3035",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-05-22",
+      "exit_date": "2026-05-26",
+      "entry_price": 208.75,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4526",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-05-25",
+      "exit_date": "2026-05-27",
+      "entry_price": 38.62,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3026",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-05-26",
+      "exit_date": "2026-06-02",
+      "entry_price": 521.2,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-06-17",
+      "exit_date": "2026-06-23",
+      "entry_price": 1040.98,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "5483",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-02",
+      "exit_date": "2026-07-07",
+      "entry_price": 195.88,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6488",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-03",
+      "exit_date": "2026-07-07",
+      "entry_price": 1200.36,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6223",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-03",
+      "exit_date": "2026-07-06",
+      "entry_price": 7230.29,
+      "scale": 1.0,
+      "net_return_pct": -3.09,
+      "win": 0
+    },
+    {
+      "stock_id": "6505",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-03",
+      "exit_date": "2026-07-24",
+      "entry_price": 58.07,
+      "scale": 1.0,
+      "net_return_pct": 20.37,
+      "win": 1
+    },
+    {
+      "stock_id": "1301",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-15",
+      "exit_date": "2026-07-17",
+      "entry_price": 64.19,
+      "scale": 1.0,
+      "net_return_pct": 1.86,
+      "win": 1
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-07-23",
+      "exit_date": "2026-07-24",
+      "entry_price": 91.96,
+      "scale": 1.0,
+      "net_return_pct": -3.59,
+      "win": 0
+    },
+    {
+      "stock_id": "2357",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-08-03",
+      "exit_date": "2026-08-04",
+      "entry_price": 810.0,
+      "scale": 1.0,
+      "net_return_pct": -4.17,
+      "win": 0
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-08-06",
+      "exit_date": "2026-08-10",
+      "entry_price": 101.35,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "4938",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-08-13",
+      "exit_date": "2026-08-14",
+      "entry_price": 93.88,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-08-17",
+      "exit_date": "2026-08-18",
+      "entry_price": 131.89,
+      "scale": 1.0,
+      "net_return_pct": -3.38,
+      "win": 0
+    },
+    {
+      "stock_id": "3037",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-08-18",
+      "exit_date": "2026-08-19",
+      "entry_price": 1133.39,
+      "scale": 1.0,
+      "net_return_pct": -4.24,
+      "win": 0
+    },
+    {
+      "stock_id": "3008",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-08-21",
+      "exit_date": "2026-08-24",
+      "entry_price": 5536.56,
+      "scale": 1.0,
+      "net_return_pct": -3.45,
+      "win": 0
+    },
+    {
+      "stock_id": "2426",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-08-26",
+      "exit_date": "2026-08-31",
+      "entry_price": 90.8,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3008",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-08-31",
+      "exit_date": "2026-09-03",
+      "entry_price": 7086.19,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3406",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-08-31",
+      "exit_date": "2026-09-02",
+      "entry_price": 918.75,
+      "scale": 1.0,
+      "net_return_pct": 8.05,
+      "win": 1
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S1_破底翻",
+      "entry_date": "2026-08-31",
+      "exit_date": "2026-09-01",
+      "entry_price": 131.0,
+      "scale": 1.0,
+      "net_return_pct": -0.52,
+      "win": 0
+    },
+    {
+      "stock_id": "2887",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2026-09-01",
+      "exit_date": "2026-09-29",
+      "entry_price": 39.02,
+      "scale": 1.0,
+      "net_return_pct": 9.02,
+      "win": 1
+    },
+    {
+      "stock_id": "2883",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-09-04",
+      "exit_date": "2026-10-01",
+      "entry_price": 36.51,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "1560",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-09-22",
+      "exit_date": "2026-10-13",
+      "entry_price": 937.8,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3605",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-09-23",
+      "exit_date": "2026-09-30",
+      "entry_price": 175.02,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "3443",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-09-24",
+      "exit_date": "2026-09-29",
+      "entry_price": 8385.0,
+      "scale": 1.0,
+      "net_return_pct": -3.08,
+      "win": 0
+    },
+    {
+      "stock_id": "6505",
+      "strategy": "S0_VCP收斂",
+      "entry_date": "2026-09-30",
+      "exit_date": "2026-10-15",
+      "entry_price": 94.3,
+      "scale": 1.0,
+      "net_return_pct": 14.02,
+      "win": 1
+    },
+    {
+      "stock_id": "6213",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-10-01",
+      "exit_date": "2026-10-15",
+      "entry_price": 624.87,
+      "scale": 1.0,
+      "net_return_pct": 16.39,
+      "win": 1
+    },
+    {
+      "stock_id": "6672",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-10-01",
+      "exit_date": "2026-10-13",
+      "entry_price": 377.63,
+      "scale": 1.0,
+      "net_return_pct": 19.36,
+      "win": 1
+    },
+    {
+      "stock_id": "3189",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-10-02",
+      "exit_date": "2026-10-13",
+      "entry_price": 1013.03,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "6278",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-10-15",
+      "exit_date": "2026-10-16",
+      "entry_price": 290.0,
+      "scale": 1.0,
+      "net_return_pct": 2.04,
+      "win": 1
+    },
+    {
+      "stock_id": "2465",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-11-04",
+      "exit_date": "2026-11-06",
+      "entry_price": 114.34,
+      "scale": 1.0,
+      "net_return_pct": -3.24,
+      "win": 0
+    },
+    {
+      "stock_id": "2464",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-12-03",
+      "exit_date": "2026-12-07",
+      "entry_price": 173.02,
+      "scale": 1.0,
+      "net_return_pct": 5.93,
+      "win": 1
+    },
+    {
+      "stock_id": "3529",
+      "strategy": "S2_量增突破",
+      "entry_date": "2026-12-09",
+      "exit_date": "2026-12-11",
+      "entry_price": 3003.98,
+      "scale": 1.0,
+      "net_return_pct": 0.82,
+      "win": 1
+    },
+    {
+      "stock_id": "6526",
+      "strategy": "S4_強於大盤",
+      "entry_date": "2026-12-09",
+      "exit_date": "2026-12-11",
+      "entry_price": 730.18,
+      "scale": 1.0,
+      "net_return_pct": -5.4,
+      "win": 0
+    }
+  ],
   "notes": "回測與實盤共用 strategy_core.evaluate_candidate; 法人濾網未套用 (無歷史資料); 名單為目前成分股, 仍有倖存者偏誤, 數字僅供相對比較。"
 }
