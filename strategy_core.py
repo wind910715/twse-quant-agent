@@ -65,7 +65,7 @@ STRATEGY_NAMES = [
 # 凍結值：複合 RS＝(年+季)/2（缺一取其一、皆缺取 50），門檻 >=80；
 # S1 不掛，其餘 S0/S2/S3/S4 掛。S2 量能嚴格大於含 T 日 5 日均量 2.5 倍。
 RS_MOUNT_THRESHOLD = 80.0
-S2_VOL_MULT = 2.5
+S2_VOL_MULT = 2.0  # V5-Vol20 變體（2026-12-15 註冊凍結）：2.5→2.0，單一變因
 S2_OPEN_GAP_LO = -0.01
 S2_OPEN_GAP_HI = 0.05
 
