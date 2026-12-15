@@ -43,7 +43,7 @@ BACKTEST_FILE = "latest_backtest.json"
 REPORT_STRATEGIES = ALL_STRATEGIES
 MAX_CONCURRENT = CONFIG["MAX_CONCURRENT_POSITIONS"]
 SLOT_WEIGHT = 1.0 / MAX_CONCURRENT  # 每筆占組合 20%
-VARIANT_NAME = "baseline"  # 2026-12-15 V5 三組變體同批對照（註冊檔 V5_VARIANTS_REGISTRATION_2026-12-15.md）
+VARIANT_NAME = "V5-Gap35Risk"  # 2026-12-15 V5 三組變體同批對照（註冊檔 V5_VARIANTS_REGISTRATION_2026-12-15.md）
 IS_END = "2022-07-26"  # IS/OOS 切分寫死：IS 2016-01-01~2022-07-26，OOS 2022-07-27 起
 
 
@@ -191,7 +191,11 @@ def run_portfolio_backtest() -> dict:
             n_open = float(next_bar["Open"])
             n_high = float(next_bar["High"])
             n_close = float(next_bar["Close"])
-            if n_open > signal_close * 1.028 or n_open <= stop_p:
+            # V5-Gap35Risk（2026-12-15 註冊凍結）：跳空上限 +2.8%→+3.5%＋固定風險縮倉。
+            # 縮倉 scale=(trigger_ref-hard_stop)/(entry_price-hard_stop) 夾 [0.5,1.0]，
+            # trigger_ref=開盤恰在 +2.8% 上限時的原 trigger（原風險水準），
+            # entry_price=實際 trigger_buy。僅跳空 (+2.8%,+3.5%] 進場適用。
+            if n_open > signal_close * 1.035 or n_open <= stop_p:
                 continue
             if V5B_FILTERS and not s2_gap_ok(sig["strategy"], signal_close, n_open):
                 skipped_s2_open += 1
@@ -199,6 +203,13 @@ def run_portfolio_backtest() -> dict:
             trigger_buy = round(max(signal_close, n_open * 1.003), 2)
             if n_high < trigger_buy or n_close < n_open * 0.998:
                 continue
+            cand_scale = 1.0
+            if n_open > signal_close * 1.028:
+                trigger_ref = round(max(signal_close, signal_close * 1.028 * 1.003), 2)
+                denom = trigger_buy - stop_p
+                cand_scale = (trigger_ref - stop_p) / denom if denom > 0 else 0.5
+                cand_scale = min(1.0, max(0.5, cand_scale))
+                _gap35_scales.append(cand_scale)
 
             entry_date = df.index[i + 1]
             cands_by_entry.setdefault(entry_date, []).append({
@@ -207,7 +218,7 @@ def run_portfolio_backtest() -> dict:
                 "entry_date": entry_date, "entry_idx": i + 1,
                 "trigger_buy": trigger_buy, "stop_p": stop_p,
                 "n_open": n_open, "n_high": n_high, "n_close": n_close,
-                "n_low": float(next_bar["Low"]), "scale": 1.0,
+                "n_low": float(next_bar["Low"]), "scale": cand_scale,
                 "df": df,
             })
 
@@ -249,7 +260,7 @@ def run_portfolio_backtest() -> dict:
             # v3 shadow: 次要策略僅統計, 用同一套隔日進場確認與出場模擬（只對已進場的 primary）
             for extra in cand["sigs"][1:]:
                 e_stop = extra["hard_stop"]
-                if cand["n_open"] > extra["entry_price"] * 1.028 or cand["n_open"] <= e_stop:
+                if cand["n_open"] > extra["entry_price"] * 1.035 or cand["n_open"] <= e_stop:
                     continue
                 if V5B_FILTERS and not s2_gap_ok(extra["strategy"],
                                                  extra["entry_price"], cand["n_open"]):
