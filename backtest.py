@@ -43,6 +43,8 @@ BACKTEST_FILE = "latest_backtest.json"
 REPORT_STRATEGIES = ALL_STRATEGIES
 MAX_CONCURRENT = CONFIG["MAX_CONCURRENT_POSITIONS"]
 SLOT_WEIGHT = 1.0 / MAX_CONCURRENT  # 每筆占組合 20%
+VARIANT_NAME = "baseline"  # 2026-12-15 V5 三組變體同批對照（註冊檔 V5_VARIANTS_REGISTRATION_2026-12-15.md）
+IS_END = "2022-07-26"  # IS/OOS 切分寫死：IS 2016-01-01~2022-07-26，OOS 2022-07-27 起
 
 
 def summarize_rows(rows: list) -> dict:
@@ -53,6 +55,32 @@ def summarize_rows(rows: list) -> dict:
         "trades": len(rows),
         "win_rate": round(wins / len(rows) * 100, 1),
         "avg_return_pct": round(sum(r["net_return_pct"] for r in rows) / len(rows), 2),
+    }
+
+
+def segment_stats(rows: list, years: float) -> dict:
+    """分段統計（全窗/IS/OOS/OOS 後半）：筆數/勝率/平均/RR/累計/MDD/年均密度。
+    累計與 MDD 以段內 port_impact（net_return_pct*SLOT_WEIGHT*scale）複利計算。"""
+    if not rows:
+        return {"trades": 0, "win_rate": 0.0, "avg_return_pct": 0.0, "rr_ratio": 0.0,
+                "cum_return_pct": 0.0, "mdd_pct": 0.0, "trades_per_year": 0.0}
+    wins = [r["net_return_pct"] for r in rows if r["net_return_pct"] > 0]
+    losses = [r["net_return_pct"] for r in rows if r["net_return_pct"] <= 0]
+    avg_win = sum(wins) / len(wins) if wins else 0.0
+    avg_loss = abs(sum(losses) / len(losses)) if losses else 1.0
+    eq, peak, mdd = 100.0, 100.0, 0.0
+    for r in rows:
+        eq *= (1.0 + r["port_impact"] / 100.0)
+        peak = max(peak, eq)
+        mdd = min(mdd, (eq - peak) / peak * 100.0)
+    return {
+        "trades": len(rows),
+        "win_rate": round(sum(r["win"] for r in rows) / len(rows) * 100, 1),
+        "avg_return_pct": round(sum(r["net_return_pct"] for r in rows) / len(rows), 2),
+        "rr_ratio": round(avg_win / max(avg_loss, 0.1), 2),
+        "cum_return_pct": round(eq - 100.0, 2),
+        "mdd_pct": round(mdd, 2),
+        "trades_per_year": round(len(rows) / years, 2) if years > 0 else 0.0,
     }
 
 
@@ -82,6 +110,10 @@ def run_portfolio_backtest() -> dict:
     skipped_rs_mount = 0   # V5B_FILTERS 診斷計數（關閉時恆 0）
     skipped_s2_vol = 0
     skipped_s2_open = 0
+    variant_counters = {"gap35_scaled_trades": 0, "gap35_scale_min": None,
+                        "gap35_scale_mean": None, "gap_limit_orders": 0,
+                        "gap_limit_filled": 0, "gap_limit_unfilled": 0}
+    _gap35_scales = []
     open_positions = []  # [{stock_id, entry_date, exit_date}]
 
     # ---- 2026-11-14 日曆併發修復（使用者核准併進 live）----
@@ -175,6 +207,7 @@ def run_portfolio_backtest() -> dict:
                 "entry_date": entry_date, "entry_idx": i + 1,
                 "trigger_buy": trigger_buy, "stop_p": stop_p,
                 "n_open": n_open, "n_high": n_high, "n_close": n_close,
+                "n_low": float(next_bar["Low"]), "scale": 1.0,
                 "df": df,
             })
 
@@ -207,6 +240,8 @@ def run_portfolio_backtest() -> dict:
                 "exit_reason": result["exit_reason"],
                 "net_return_pct": result["net_ret_pct"],
                 "win": result["win"],
+                "entry_price": cand["trigger_buy"],
+                "scale": cand.get("scale", 1.0),
                 "chip_unverified": True,
             })
             open_positions.append({"stock_id": sid, "entry_date": entry_date, "exit_date": exit_date})
@@ -255,7 +290,7 @@ def run_portfolio_backtest() -> dict:
         return summary
 
     df_t = df_t.sort_values("entry_date").reset_index(drop=True)
-    df_t["port_impact"] = df_t["net_return_pct"] * SLOT_WEIGHT
+    df_t["port_impact"] = df_t["net_return_pct"] * SLOT_WEIGHT * df_t["scale"]
     equity_curve = 100.0 * (1.0 + df_t["port_impact"] / 100.0).cumprod()
     peak = equity_curve.cummax()
     dd = ((equity_curve - peak) / peak) * 100.0
@@ -274,6 +309,28 @@ def run_portfolio_backtest() -> dict:
     period_split = {
         "first_half": summarize_rows(df_t.iloc[:mid].to_dict("records")),
         "second_half": summarize_rows(df_t.iloc[mid:].to_dict("records")),
+    }
+
+    # IS/OOS 分段（註冊檔 §0/§5）：以進場日切分，OOS 後半以 OOS 筆數中位切
+    data_end = bench_df.index.max().strftime("%Y-%m-%d") if bench_df is not None else None
+    recs = df_t.to_dict("records")
+    is_rows = [r for r in recs if r["entry_date"] <= IS_END]
+    oos_rows = [r for r in recs if r["entry_date"] > IS_END]
+    oos_mid = len(oos_rows) // 2
+    is_years = (pd.Timestamp(IS_END) - pd.Timestamp(BACKTEST_START)).days / 365.25
+    oos_years = ((pd.Timestamp(data_end) - pd.Timestamp("2022-07-27")).days / 365.25
+                 if data_end else 0.0)
+    full_years = is_years + oos_years
+    _final_scales = [r["scale"] for r in recs if r.get("scale", 1.0) < 1.0]
+    if _final_scales:
+        variant_counters["gap35_scaled_trades"] = len(_final_scales)
+        variant_counters["gap35_scale_min"] = round(min(_final_scales), 4)
+        variant_counters["gap35_scale_mean"] = round(sum(_final_scales) / len(_final_scales), 4)
+    segments = {
+        "full": segment_stats(recs, full_years),
+        "is": segment_stats(is_rows, is_years),
+        "oos": segment_stats(oos_rows, oos_years),
+        "oos_second_half": segment_stats(oos_rows[oos_mid:], oos_years / 2 if oos_years else 0.0),
     }
 
     summary = {
@@ -302,6 +359,16 @@ def run_portfolio_backtest() -> dict:
         "slot_weight_pct": SLOT_WEIGHT * 100,
         "chip_filter_applied": False,
         "universe_point_in_time": False,
+        "variant": VARIANT_NAME,
+        "data_end": data_end,
+        "universe_count": len(sample_items),
+        "segments": segments,
+        "variant_counters": variant_counters,
+        "trades": [{"stock_id": r["stock_id"], "strategy": r["strategy"],
+                    "entry_date": r["entry_date"], "exit_date": r["exit_date"],
+                    "entry_price": r["entry_price"], "scale": r["scale"],
+                    "net_return_pct": r["net_return_pct"], "win": r["win"]}
+                   for r in recs],
         "notes": "回測與實盤共用 strategy_core.evaluate_candidate; 法人濾網未套用 (無歷史資料); 名單為目前成分股, 仍有倖存者偏誤, 數字僅供相對比較。",
     }
     with open(BACKTEST_FILE, "w", encoding="utf-8") as f:

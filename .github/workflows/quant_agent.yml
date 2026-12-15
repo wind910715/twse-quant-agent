@@ -70,14 +70,6 @@ jobs:
           elif [ "$MODE" = "backtest" ]; then
             echo "📈 執行每週六 09:00 自動回測績效健檢 (backtest.py)..."
             python backtest.py
-            echo "🧪 執行候選策略原型實驗室 (prototype_lab.py)..."
-            python labs/prototype_lab.py || true
-            echo "🧪 執行 BRK20 組合級驗證 (breakout_lab.py)..."
-            python labs/breakout_lab.py || true
-            echo "🔎 執行進場選擇濾網實驗 (selection_lab.py)..."
-            python labs/selection_lab.py || true
-            echo "🧪 執行 S0/S4 優化實驗室 (s04_opt_lab.py，預註冊 S04_OPT_PREREG_2026-10-24.md)..."
-            python labs/s04_opt_lab.py || true
           elif [ "$MODE" = "screener" ]; then
             echo "📌 執行晚間 21:00 選股與極簡通知 (screener.py)..."
             python screener.py
@@ -90,14 +82,6 @@ jobs:
           elif [ -z "$MODE" ] && [ "$DOW" -eq 6 ]; then
             echo "📈 執行每週六 09:00 自動回測績效健檢 (backtest.py)..."
             python backtest.py
-            echo "🧪 執行候選策略原型實驗室 (prototype_lab.py)..."
-            python labs/prototype_lab.py || true
-            echo "🧪 執行 BRK20 組合級驗證 (breakout_lab.py)..."
-            python labs/breakout_lab.py || true
-            echo "🔎 執行進場選擇濾網實驗 (selection_lab.py)..."
-            python labs/selection_lab.py || true
-            echo "🧪 執行 S0/S4 優化實驗室 (s04_opt_lab.py，預註冊 S04_OPT_PREREG_2026-10-24.md)..."
-            python labs/s04_opt_lab.py || true
           elif [ -z "$MODE" ] && [ "$HOUR_UTC" -ge 12 ]; then
             echo "📌 執行晚間 21:00 選股與極簡通知 (screener.py)..."
             python screener.py
@@ -133,12 +117,21 @@ jobs:
         with:
           name: lab-results
           path: |
+            latest_backtest.json
             prototype_results.json
             breakout_lab_results.json
             factor_rotation.json
             selection_lab_results.json
             s04_opt_results.json
             dline_s3_results.json
+          if-no-files-found: warn
+
+      - name: 3d. 上傳回測結果 artifact（latest_backtest.json）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-result
+          path: latest_backtest.json
           if-no-files-found: warn
 
       - name: 4. 同步寫回最新選股、持倉、季度成分股與週六回測數據
@@ -149,6 +142,6 @@ jobs:
           git add latest_report.json active_positions.json latest_backtest.json universe_cache.json trade_events.jsonl
           if ! git diff --staged --quiet; then
             git commit -m "Sync quant state $(date +'%Y-%m-%d %H:%M')"
-            git pull --rebase origin main
-            git push origin HEAD
+            git pull --rebase --autostash origin ${{ github.ref_name }}
+            git push origin HEAD:${{ github.ref_name }}
           fi
