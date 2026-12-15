@@ -43,7 +43,7 @@ BACKTEST_FILE = "latest_backtest.json"
 REPORT_STRATEGIES = ALL_STRATEGIES
 MAX_CONCURRENT = CONFIG["MAX_CONCURRENT_POSITIONS"]
 SLOT_WEIGHT = 1.0 / MAX_CONCURRENT  # 每筆占組合 20%
-VARIANT_NAME = "baseline"  # 2026-12-15 V5 三組變體同批對照（註冊檔 V5_VARIANTS_REGISTRATION_2026-12-15.md）
+VARIANT_NAME = "V5-GapLimit"  # 2026-12-15 V5 三組變體同批對照（註冊檔 V5_VARIANTS_REGISTRATION_2026-12-15.md）
 IS_END = "2022-07-26"  # IS/OOS 切分寫死：IS 2016-01-01~2022-07-26，OOS 2022-07-27 起
 
 
@@ -191,14 +191,26 @@ def run_portfolio_backtest() -> dict:
             n_open = float(next_bar["Open"])
             n_high = float(next_bar["High"])
             n_close = float(next_bar["Close"])
-            if n_open > signal_close * 1.028 or n_open <= stop_p:
+            # V5-GapLimit（2026-12-15 註冊凍結）：跳空 (+2.8%,+5.0%] 改掛限價
+            # =訊號收盤×1.020，確認日 low≤限價成交、成交價=限價；弱收盤規則
+            # 對成交者照常適用。跳空 >+5.0% 或 ≤+2.8% 同原規則。
+            if n_open > signal_close * 1.05 or n_open <= stop_p:
                 continue
             if V5B_FILTERS and not s2_gap_ok(sig["strategy"], signal_close, n_open):
                 skipped_s2_open += 1
                 continue
-            trigger_buy = round(max(signal_close, n_open * 1.003), 2)
-            if n_high < trigger_buy or n_close < n_open * 0.998:
-                continue
+            if n_open > signal_close * 1.028:
+                limit_price = round(signal_close * 1.020, 2)
+                variant_counters["gap_limit_orders"] += 1
+                if float(next_bar["Low"]) > limit_price or n_close < n_open * 0.998:
+                    variant_counters["gap_limit_unfilled"] += 1
+                    continue
+                variant_counters["gap_limit_filled"] += 1
+                trigger_buy = limit_price
+            else:
+                trigger_buy = round(max(signal_close, n_open * 1.003), 2)
+                if n_high < trigger_buy or n_close < n_open * 0.998:
+                    continue
 
             entry_date = df.index[i + 1]
             cands_by_entry.setdefault(entry_date, []).append({
